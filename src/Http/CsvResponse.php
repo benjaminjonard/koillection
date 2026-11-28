@@ -23,7 +23,7 @@ class CsvResponse extends Response
         $output = fopen('php://temp', 'r+');
 
         foreach ($this->data as $row) {
-            fputcsv($output, $row);
+            fputcsv($output, $row, ',', '"', '\\');
         }
 
         rewind($output);

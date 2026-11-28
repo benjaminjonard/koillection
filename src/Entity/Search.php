@@ -8,7 +8,6 @@ use ApiPlatform\Metadata\ApiProperty;
 use App\Entity\Interfaces\BreadcrumbableInterface;
 use App\Repository\SearchRepository;
 use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Order;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\Collection as DoctrineCollection;
@@ -29,7 +28,7 @@ class Search implements BreadcrumbableInterface
     private ?int $numberOfResults = null;
 
     #[ORM\OneToMany(targetEntity: SearchBlock::class, mappedBy: 'search', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['id' => Order::Ascending->value])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     private DoctrineCollection $blocks;
 
     #[ApiProperty(readableLink: false, writableLink: false)]

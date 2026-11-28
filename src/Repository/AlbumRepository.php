@@ -9,7 +9,6 @@ use App\Entity\User;
 use App\Model\Search\Search;
 use App\Service\SearchNormalizer;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Common\Collections\Order;
 use Doctrine\Persistence\ManagerRegistry;
 
 class AlbumRepository extends ServiceEntityRepository
@@ -30,7 +29,7 @@ class AlbumRepository extends ServiceEntityRepository
 
         return $this
             ->createQueryBuilder('a')
-            ->orderBy('a.title', Order::Ascending->value)
+            ->orderBy('a.title', \SortDirection::Ascending)
             ->where('a NOT IN (:excludedAlbums)')
             ->setParameter('excludedAlbums', $excludedAlbums)
             ->getQuery()
@@ -42,7 +41,7 @@ class AlbumRepository extends ServiceEntityRepository
     {
         $qb = $this
             ->createQueryBuilder('a')
-            ->orderBy('a.title', Order::Ascending->value)
+            ->orderBy('a.title', \SortDirection::Ascending)
         ;
 
         if (\is_string($search->getTerm()) && $search->getTerm() !== '') {

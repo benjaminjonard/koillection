@@ -97,7 +97,7 @@ class Item implements BreadcrumbableInterface, LoggableInterface, CacheableInter
     #[ORM\JoinTable(name: 'koi_item_tag')]
     #[ORM\JoinColumn(name: 'item_id')]
     #[ORM\InverseJoinColumn(name: 'tag_id', referencedColumnName: 'id')]
-    #[ORM\OrderBy(['label' => Order::Ascending->value])]
+    #[ORM\OrderBy(['label' => \SortDirection::Ascending])]
     #[Groups(['item:write'])]
     private DoctrineCollection $tags;
 
@@ -106,16 +106,16 @@ class Item implements BreadcrumbableInterface, LoggableInterface, CacheableInter
     #[ORM\JoinTable(name: 'koi_item_related_item')]
     #[ORM\JoinColumn(name: 'item_id')]
     #[ORM\InverseJoinColumn(name: 'related_item_id', referencedColumnName: 'id')]
-    #[ORM\OrderBy(['name' => Order::Ascending->value])]
+    #[ORM\OrderBy(['name' => \SortDirection::Ascending])]
     #[Groups(['item:write'])]
     private DoctrineCollection $relatedItems;
 
     #[ORM\ManyToMany(targetEntity: Item::class, mappedBy: 'relatedItems')]
-    #[ORM\OrderBy(['name' => Order::Ascending->value])]
+    #[ORM\OrderBy(['name' => \SortDirection::Ascending])]
     private DoctrineCollection $relatedTo;
 
     #[ORM\OneToMany(targetEntity: Datum::class, mappedBy: 'item', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['position' => Order::Ascending->value])]
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending])]
     #[AppAssert\UniqueDatumLabel]
     #[Assert\Valid]
     private DoctrineCollection $data;
