@@ -17,12 +17,9 @@ doctrine:
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Entity'
                 prefix: 'App\Entity'
-                alias: App
         filters:
             ownership: App\Doctrine\Filter\OwnershipFilter
             visibility: App\Doctrine\Filter\VisibilityFilter
-        controller_resolver:
-            auto_mapping: false
         dql:
             string_functions:
                 cast: App\Doctrine\Query\AST\Functions\Cast
@@ -49,10 +46,9 @@ when@prod:
                 type: pool
                 pool: doctrine.result_cache_pool
 
-    framework:
-        cache:
-            pools:
-                doctrine.result_cache_pool:
-                    adapter: cache.app
-                doctrine.system_cache_pool:
-                    adapter: cache.system
+    cache:
+        pools:
+            doctrine.result_cache_pool:
+                adapter: cache.app
+            doctrine.system_cache_pool:
+                adapter: cache.system

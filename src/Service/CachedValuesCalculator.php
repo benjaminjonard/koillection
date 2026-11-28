@@ -163,7 +163,7 @@ class CachedValuesCalculator
 
         if ($withPrices) {
             foreach ($this->datumRepository->sumPricesForCachedValues($ids) as $price) {
-                $values[$price['collectionId']]['prices'][$price['visibility'] . 'Prices'][$price['label']][$price['currency']] = (float) $price['total'];
+                $values[$price['collectionId']]['prices'][$price['visibility'] . 'Prices'][$price['label'] ?? ''][$price['currency'] ?? ''] = (float) $price['total'];
             }
         }
 

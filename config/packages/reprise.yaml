@@ -1,6 +1,5 @@
-framework:
-    assets:
-        json_manifest_path: '%kernel.project_dir%/public/build/manifest.json'
+asset:
+    json_manifest_path: '%kernel.project_dir%/public/build/manifest.json'
 
 when@prod:
     reprise:
