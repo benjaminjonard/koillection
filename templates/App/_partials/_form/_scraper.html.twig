@@ -21,21 +21,17 @@
 {% endblock _scraping_collection_scraper_widget %}
 
 {% block _scraping_item_dataToScrap_row %}
-    {% apply spaceless %}
-        {% for child in form %}
-            <div class="s12 l5 xl3">
-                {{ form_row(child) }}
-            </div>
-        {% endfor %}
-    {% endapply %}
+    {% for child in form %}
+        <div class="s12 l5 xl3">
+            {{ form_row(child) }}
+        </div>
+    {% endfor %}
 {% endblock _scraping_item_dataToScrap_row %}
 
 {% block _scraping_collection_dataToScrap_row %}
-    {% apply spaceless %}
-        {% for child in form %}
-            <div class="s12 l5 xl3">
-                {{ form_row(child) }}
-            </div>
-        {% endfor %}
-    {% endapply %}
+    {% for child in form %}
+        <div class="s12 l5 xl3">
+            {{ form_row(child) }}
+        </div>
+    {% endfor %}
 {% endblock _scraping_collection_dataToScrap_row %}

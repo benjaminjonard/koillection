@@ -9,7 +9,6 @@ use App\Entity\Wishlist;
 use App\Model\Search\Search;
 use App\Service\SearchNormalizer;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Common\Collections\Order;
 use Doctrine\Persistence\ManagerRegistry;
 
 class WishlistRepository extends ServiceEntityRepository
@@ -24,7 +23,7 @@ class WishlistRepository extends ServiceEntityRepository
     {
         return $this
             ->createQueryBuilder('w')
-            ->orderBy('w.name', Order::Ascending->value)
+            ->orderBy('w.name', \SortDirection::Ascending)
             ->getQuery()
             ->getResult()
         ;
@@ -41,7 +40,7 @@ class WishlistRepository extends ServiceEntityRepository
 
         return $this
             ->createQueryBuilder('w')
-            ->orderBy('w.name', Order::Ascending->value)
+            ->orderBy('w.name', \SortDirection::Ascending)
             ->where('w NOT IN (:excludedWishlists)')
             ->setParameter('excludedWishlists', $excludedWishlists)
             ->getQuery()
@@ -53,7 +52,7 @@ class WishlistRepository extends ServiceEntityRepository
     {
         $qb = $this
             ->createQueryBuilder('w')
-            ->orderBy('w.name', Order::Ascending->value)
+            ->orderBy('w.name', \SortDirection::Ascending)
         ;
 
         if (\is_string($search->getTerm()) && $search->getTerm() !== '') {

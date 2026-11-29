@@ -13,8 +13,6 @@
     {{ underlinedTags[value] is defined ? _self.url(underlinedTags[value], value) : values|first }}
 {% endif %}
 
-{% macro url(url, value) %}
-    {% apply spaceless %}
-        <a href="{{ url }}">{{ value }}</a>
-    {% endapply %}
-{% endmacro %}
+{% macro url(url, value) -%}
+    <a href="{{ url }}">{{ value }}</a>
+{%- endmacro %}

@@ -7,7 +7,6 @@ namespace App\Repository;
 use App\Entity\Log;
 use App\Model\Search\SearchHistory;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Common\Collections\Order;
 use Doctrine\Persistence\ManagerRegistry;
 
 class LogRepository extends ServiceEntityRepository
@@ -27,7 +26,7 @@ class LogRepository extends ServiceEntityRepository
             ->createQueryBuilder('l')
             ->where('l.type in (:types)')
             ->andWhere('l.objectClass in (:classes)')
-            ->orderBy('l.loggedAt', Order::Descending->value)
+            ->orderBy('l.loggedAt', \SortDirection::Descending)
             ->setFirstResult(($search->getPage() - 1) * $search->getItemsPerPage())
             ->setMaxResults($search->getItemsPerPage())
             ->setParameter('types', $search->getTypes())

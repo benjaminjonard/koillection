@@ -27,7 +27,6 @@ use App\Validator as AppAssert;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection as DoctrineCollection;
 use Doctrine\Common\Collections\Criteria;
-use Doctrine\Common\Collections\Order;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
@@ -75,7 +74,7 @@ class Collection implements LoggableInterface, BreadcrumbableInterface, Cacheabl
 
     #[ApiProperty(readableLink: false, writableLink: false)]
     #[ORM\OneToMany(targetEntity: Collection::class, mappedBy: 'parent', cascade: ['all'])]
-    #[ORM\OrderBy(['title' => Order::Ascending->value])]
+    #[ORM\OrderBy(['title' => \SortDirection::Ascending])]
     private DoctrineCollection $children;
 
     #[Groups(['collection:read', 'collection:write'])]
@@ -103,7 +102,7 @@ class Collection implements LoggableInterface, BreadcrumbableInterface, Cacheabl
     private DisplayConfiguration $itemsDisplayConfiguration;
 
     #[ORM\OneToMany(targetEntity: Datum::class, mappedBy: 'collection', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['position' => Order::Ascending->value])]
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending])]
     #[AppAssert\UniqueDatumLabel]
     #[Assert\Valid]
     private DoctrineCollection $data;

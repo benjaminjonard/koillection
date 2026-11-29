@@ -38,246 +38,212 @@
 {% endblock form_row %}
 
 {% block _import_upload_fileFile_widget %}
-    {% apply spaceless %}
-        <div class="input-field file-data" data-controller="file-input">
-            <div class="btn" data-action="click->file-input#openUpload">
-                <i class="fa fa-upload fa-fw"></i>&nbsp;&nbsp;{{ "label.upload_csv"|trans }}
-            </div>
-
-            <input {{ block('widget_attributes') }}
-                   type="file"
-                   accept="text/csv, text/plain"
-                   data-action="change->file-input#displayFilename"
-                   data-file-input-target="input"
-            >
-
-            <div class="filename">&nbsp;&nbsp;&nbsp;<span data-file-input-target="filename"></span></div>
+    <div class="input-field file-data" data-controller="file-input">
+        <div class="btn" data-action="click->file-input#openUpload">
+            <i class="fa fa-upload fa-fw"></i>&nbsp;&nbsp;{{ "label.upload_csv"|trans }}
         </div>
-    {% endapply %}
+
+        <input {{ block('widget_attributes') }}
+               type="file"
+               accept="text/csv, text/plain"
+               data-action="change->file-input#displayFilename"
+               data-file-input-target="input"
+        >
+
+        <div class="filename">&nbsp;&nbsp;&nbsp;<span data-file-input-target="filename"></span></div>
+    </div>
 {% endblock _import_upload_fileFile_widget %}
 
 {% block _import_upload_archiveFile_widget %}
-    {% apply spaceless %}
-        <div class="input-field file-data" data-controller="file-input">
-            <div class="btn" data-action="click->file-input#openUpload">
-                <i class="fa fa-upload fa-fw"></i>&nbsp;&nbsp;{{ "label.upload_image_archive"|trans }}
-            </div>
-
-            <input {{ block('widget_attributes') }}
-                   type="file"
-                   accept="application/zip, .zip"
-                   data-action="change->file-input#displayFilename"
-                   data-file-input-target="input"
-            >
-
-            <div class="filename">&nbsp;&nbsp;&nbsp;<span data-file-input-target="filename"></span></div>
-            <div class="helper-text clearfix">
-                <div>{{ 'message.max_upload_size'|trans({'size': getMaxUploadSize()|bytes}) }}</div>
-                <div>{{ 'message.import_archive_image_types'|trans }}</div>
-                <div>{{ 'message.import_archive_max_dimension'|trans({'dimension': constant('App\\Service\\ImportArchiveReader::MAX_DIMENSION')}) }}</div>
-            </div>
+    <div class="input-field file-data" data-controller="file-input">
+        <div class="btn" data-action="click->file-input#openUpload">
+            <i class="fa fa-upload fa-fw"></i>&nbsp;&nbsp;{{ "label.upload_image_archive"|trans }}
         </div>
-    {% endapply %}
+
+        <input {{ block('widget_attributes') }}
+               type="file"
+               accept="application/zip, .zip"
+               data-action="change->file-input#displayFilename"
+               data-file-input-target="input"
+        >
+
+        <div class="filename">&nbsp;&nbsp;&nbsp;<span data-file-input-target="filename"></span></div>
+        <div class="helper-text clearfix">
+            <div>{{ 'message.max_upload_size'|trans({'size': getMaxUploadSize()|bytes}) }}</div>
+            <div>{{ 'message.import_archive_image_types'|trans }}</div>
+            <div>{{ 'message.import_archive_max_dimension'|trans({'dimension': constant('App\\Service\\ImportArchiveReader::MAX_DIMENSION')}) }}</div>
+        </div>
+    </div>
 {% endblock _import_upload_archiveFile_widget %}
 
 {% block file_widget %}
-    {% apply spaceless %}
-        <div class="row row-file">
-            <div class="s12 l10 offset-l1 xl8 offset-xl2">
-                {% if preview_label is defined %}
-                    <label class="file-preview-label" for="{{ id }}">{{ preview_label|trans }}</label>
-                {% endif %}
-                <div class="file-preview" data-controller="preview" data-preview-default-image-value="{{ asset('build/images/default.png') }}">
-                    <div class="file-preview-image">
-                        <label class="file-label">
-                            {% if form.parent.vars.value.image is not null %}
-                                <img data-preview-target="image" class="preview-image"
-                                     src="{{ preload(asset(form.parent.vars.value.image), {as: 'image'}) }}"
-                                     data-scraping-target="imagePreview"
-                                />
-                            {% else %}
-                                <img data-preview-target="image" class="preview-image"
-                                     src="{{ preload(asset('build/images/default.png'), {as: 'image'}) }}"
-                                     data-scraping-target="imagePreview"
-                                />
-                            {% endif %}
-                            <input {{ block('widget_attributes') }}
-                                    data-action="change->preview#load"
-                                    data-preview-target="input"
-                                    type="file"
-                                    class="hidden"
-                                    accept="image/png, image/jpeg, image/jpg, image/webp, image/avif"
+    <div class="row row-file">
+        <div class="s12 l10 offset-l1 xl8 offset-xl2">
+            {% if preview_label is defined %}
+                <label class="file-preview-label" for="{{ id }}">{{ preview_label|trans }}</label>
+            {% endif %}
+            <div class="file-preview" data-controller="preview" data-preview-default-image-value="{{ asset('build/images/default.png') }}">
+                <div class="file-preview-image">
+                    <label class="file-label">
+                        {% if form.parent.vars.value.image is not null %}
+                            <img data-preview-target="image" class="preview-image"
+                                 src="{{ preload(asset(form.parent.vars.value.image), {as: 'image'}) }}"
+                                 data-scraping-target="imagePreview"
                             />
-                        </label>
-                        {% if form.parent.deleteImage is defined %}
-                            <button type="button"
-                                    class="btn waves-effect waves-light btn-cancel"
-                                    data-action="click->preview#remove"
-                                    title="{{ 'tooltip.remove_image'|trans }}"
-                            >
-                                <i class="fa fa-trash fa-fw"></i>
-                            </button>
+                        {% else %}
+                            <img data-preview-target="image" class="preview-image"
+                                 src="{{ preload(asset('build/images/default.png'), {as: 'image'}) }}"
+                                 data-scraping-target="imagePreview"
+                            />
                         {% endif %}
-                    </div>
+                        <input {{ block('widget_attributes') }}
+                                data-action="change->preview#load"
+                                data-preview-target="input"
+                                type="file"
+                                class="hidden"
+                                accept="image/png, image/jpeg, image/jpg, image/webp, image/avif"
+                        />
+                    </label>
                     {% if form.parent.deleteImage is defined %}
-                        <span class="hidden">{{ form_row(form.parent.deleteImage, {'attr': {'data-preview-target': 'deleteCheckbox'}}) }}</span>
+                        <button type="button"
+                                class="btn waves-effect waves-light btn-cancel"
+                                data-action="click->preview#remove"
+                                title="{{ 'tooltip.remove_image'|trans }}"
+                        >
+                            <i class="fa fa-trash fa-fw"></i>
+                        </button>
                     {% endif %}
                 </div>
+                {% if form.parent.deleteImage is defined %}
+                    <span class="hidden">{{ form_row(form.parent.deleteImage, {'attr': {'data-preview-target': 'deleteCheckbox'}}) }}</span>
+                {% endif %}
             </div>
         </div>
-    {% endapply %}
+    </div>
 {% endblock file_widget %}
 
 
 {% block _display_configuration_columns_entry_row %}
-    {% apply spaceless %}
-        <div class="column">
-            <p>
-                <span class="handle {{ form.vars.data == false ? 'visibility-none' }}">
-                    <i class="fa fa-arrows-v fa-fw"></i>
-                </span>
-                <label>
-                    <input type="checkbox"
-                           value="{{ form.vars.value }}" {{ block('widget_attributes') }} {{ form.vars.data == true ? 'checked="checked"' }}
-                           data-action="change->columns-list#check"
-                    />
-                    <span>{{ form.vars.value }}</span>
-                </label>
-            </p>
-            {{- form_errors(form) -}}
-        </div>
-    {% endapply %}
-{% endblock _display_configuration_columns_entry_row %}
-
-{% block _collection_itemsDisplayConfiguration_columns_entry_row %}
-    {% apply spaceless %}
-        <div class="column">
-            <p>
-                <span class="handle {{ form.vars.data == false ? 'visibility-none' }}">
-                    <i class="fa fa-arrows-v fa-fw"></i>
-                </span>
-                <label>
-                    <input type="checkbox"
-                           value="{{ form.vars.value }}" {{ block('widget_attributes') }} {{ form.vars.data == true ? 'checked="checked"' }}
-                           data-action="change->columns-list#check"
-                    />
-                    <span>{{ form.vars.value }}</span>
-                </label>
-            </p>
-            {{- form_errors(form) -}}
-        </div>
-    {% endapply %}
-{% endblock _collection_itemsDisplayConfiguration_columns_entry_row %}
-
-{% block _collection_childrenDisplayConfiguration_columns_entry_row %}
-    {% apply spaceless %}
-        <div class="column">
-            <p>
-                <span class="handle {{ form.vars.data == false ? 'visibility-none' }}">
-                    <i class="fa fa-arrows-v fa-fw"></i>
-                </span>
-                <label>
-                    <input type="checkbox"
-                           value="{{ form.vars.value }}" {{ block('widget_attributes') }} {{ form.vars.data == true ? 'checked="checked"' }}
-                           data-action="change->columns-list#check"
-                    />
-                    <span>{{ form.vars.value }}</span>
-                </label>
-            </p>
-            {{- form_errors(form) -}}
-        </div>
-    {% endapply %}
-{% endblock _collection_childrenDisplayConfiguration_columns_entry_row %}
-
-{% block checkbox_row %}
-    {% apply spaceless %}
-        <p class="checkbox">
+    <div class="column">
+        <p>
+            <span class="handle {{ form.vars.data == false ? 'visibility-none' }}">
+                <i class="fa fa-arrows-v fa-fw"></i>
+            </span>
             <label>
                 <input type="checkbox"
-                       value="{{ form.vars.value }}" {{ block('widget_attributes') }} {{ form.vars.data == true ? 'checked="checked"' }} />
-                <span>{{ label|trans }}</span>
-                {% if help %}
-                    <div class="helper-text" data-error="wrong" data-success="right">{{ help|trans }}</div>
-                {% endif %}
+                       value="{{ form.vars.value }}" {{ block('widget_attributes') }} {{ form.vars.data == true ? 'checked="checked"' }}
+                       data-action="change->columns-list#check"
+                />
+                <span>{{ form.vars.value }}</span>
             </label>
         </p>
         {{- form_errors(form) -}}
-    {% endapply %}
+    </div>
+{% endblock _display_configuration_columns_entry_row %}
+
+{% block _collection_itemsDisplayConfiguration_columns_entry_row %}
+    <div class="column">
+        <p>
+            <span class="handle {{ form.vars.data == false ? 'visibility-none' }}">
+                <i class="fa fa-arrows-v fa-fw"></i>
+            </span>
+            <label>
+                <input type="checkbox"
+                       value="{{ form.vars.value }}" {{ block('widget_attributes') }} {{ form.vars.data == true ? 'checked="checked"' }}
+                       data-action="change->columns-list#check"
+                />
+                <span>{{ form.vars.value }}</span>
+            </label>
+        </p>
+        {{- form_errors(form) -}}
+    </div>
+{% endblock _collection_itemsDisplayConfiguration_columns_entry_row %}
+
+{% block _collection_childrenDisplayConfiguration_columns_entry_row %}
+    <div class="column">
+        <p>
+            <span class="handle {{ form.vars.data == false ? 'visibility-none' }}">
+                <i class="fa fa-arrows-v fa-fw"></i>
+            </span>
+            <label>
+                <input type="checkbox"
+                       value="{{ form.vars.value }}" {{ block('widget_attributes') }} {{ form.vars.data == true ? 'checked="checked"' }}
+                       data-action="change->columns-list#check"
+                />
+                <span>{{ form.vars.value }}</span>
+            </label>
+        </p>
+        {{- form_errors(form) -}}
+    </div>
+{% endblock _collection_childrenDisplayConfiguration_columns_entry_row %}
+
+{% block checkbox_row %}
+    <p class="checkbox">
+        <label>
+            <input type="checkbox"
+                   value="{{ form.vars.value }}" {{ block('widget_attributes') }} {{ form.vars.data == true ? 'checked="checked"' }} />
+            <span>{{ label|trans }}</span>
+            {% if help %}
+                <div class="helper-text" data-error="wrong" data-success="right">{{ help|trans }}</div>
+            {% endif %}
+        </label>
+    </p>
+    {{- form_errors(form) -}}
 {% endblock checkbox_row %}
 
 {% block _choice_list_choices_entry_row %}
-    {% apply spaceless %}
-        {{ include('App/ChoiceList/_value_prototype.html.twig', { 'form': form }) }}
-    {% endapply %}
+    {{ include('App/ChoiceList/_value_prototype.html.twig', { 'form': form }) }}
 {% endblock %}
 
 {% block _choice_list_choices_row %}
-    {% apply spaceless %}
-        {% for child in form %}
-            {{ form_row(child) }}
-        {% endfor %}
-    {% endapply %}
+    {% for child in form %}
+        {{ form_row(child) }}
+    {% endfor %}
 {% endblock %}
 
 {# TEMPLATE #}
 {% block _template_fields_entry_row %}
-    {% apply spaceless %}
-        {{ include('App/Field/_field_prototype.html.twig', { 'form': form }) }}
-    {% endapply %}
+    {{ include('App/Field/_field_prototype.html.twig', { 'form': form }) }}
 {% endblock %}
 
 {% block _template_fields_row %}
-    {% apply spaceless %}
-        {% for child in form %}
-            {{ form_row(child) }}
-        {% endfor %}
-    {% endapply %}
+    {% for child in form %}
+        {{ form_row(child) }}
+    {% endfor %}
 {% endblock %}
 
 {# SCRAPER #}
 {% block _scraper_dataPaths_entry_row %}
-    {% apply spaceless %}
-        {{ include('App/Scraper/_data_path_prototype.html.twig', { 'form': form }) }}
-    {% endapply %}
+    {{ include('App/Scraper/_data_path_prototype.html.twig', { 'form': form }) }}
 {% endblock %}
 
 {% block _scraper_dataPaths_row %}
-    {% apply spaceless %}
-        {% for child in form %}
-            {{ form_row(child) }}
-        {% endfor %}
-    {% endapply %}
+    {% for child in form %}
+        {{ form_row(child) }}
+    {% endfor %}
 {% endblock %}
 
 {% block _scraper_headers_entry_row %}
-    {% apply spaceless %}
-        {{ include('App/Scraper/_header_prototype.html.twig', { 'form': form }) }}
-    {% endapply %}
+    {{ include('App/Scraper/_header_prototype.html.twig', { 'form': form }) }}
 {% endblock %}
 
 {% block _scraper_headers_row %}
-    {% apply spaceless %}
-        {% for child in form %}
-            {{ form_row(child) }}
-        {% endfor %}
-    {% endapply %}
+    {% for child in form %}
+        {{ form_row(child) }}
+    {% endfor %}
 {% endblock %}
 
 {# MAPPING #}
 {% block _import_mapping_mapping_entry_row %}
-    {% apply spaceless %}
-        {{ include('App/Import/_mapping_prototype.html.twig', { 'form': form }) }}
-    {% endapply %}
+    {{ include('App/Import/_mapping_prototype.html.twig', { 'form': form }) }}
 {% endblock %}
 
 {% block _import_mapping_mapping_row %}
-    {% apply spaceless %}
-        {% set mappingChildren = form|sort((a, b) => a.vars.value.datumPosition <=> b.vars.value.datumPosition) %}
+    {% set mappingChildren = form|sort((a, b) => a.vars.value.datumPosition <=> b.vars.value.datumPosition) %}
 
-        {% for child in mappingChildren %}
-            {{ form_row(child) }}
-        {% endfor %}
-    {% endapply %}
+    {% for child in mappingChildren %}
+        {{ form_row(child) }}
+    {% endfor %}
 {% endblock %}
 
 {% block _tag_category_widget %}

@@ -11,7 +11,6 @@ use App\Model\Search\Search;
 use App\Model\Search\SearchTag;
 use App\Service\SearchNormalizer;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Common\Collections\Order;
 use Doctrine\ORM\NoResultException;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -40,7 +39,7 @@ class TagRepository extends ServiceEntityRepository
     {
         return $this
             ->createQueryBuilder('t')
-            ->orderBy('t.label', Order::Ascending->value)
+            ->orderBy('t.label', \SortDirection::Ascending)
             ->getQuery()
             ->getResult()
         ;
@@ -57,8 +56,8 @@ class TagRepository extends ServiceEntityRepository
             ->from(Tag::class, 't')
             ->leftJoin('t.items', 'i')
             ->groupBy('t.id')
-            ->orderBy('itemCount', Order::Descending->value)
-            ->addOrderBy('t.label', Order::Ascending->value)
+            ->orderBy('itemCount', \SortDirection::Descending)
+            ->addOrderBy('t.label', \SortDirection::Ascending)
             ->setFirstResult(($search->getPage() - 1) * $search->getItemsPerPage())
             ->setMaxResults($search->getItemsPerPage())
             ->setParameter('totalItems', $itemsCount > 0 ? $itemsCount : 1)
@@ -126,8 +125,8 @@ class TagRepository extends ServiceEntityRepository
             ->createQueryBuilder('t')
             ->addSelect('(CASE WHEN t.normalizedLabel LIKE :startWith THEN 0 ELSE 1 END) AS HIDDEN startWithOrder')
             ->andWhere('t.normalizedLabel LIKE :label')
-            ->orderBy('startWithOrder', Order::Ascending->value) // Order tags starting with the search term first
-            ->addOrderBy('LOWER(t.label)', Order::Ascending->value) // Then order other matching tags alphabetically
+            ->orderBy('startWithOrder', \SortDirection::Ascending) // Order tags starting with the search term first
+            ->addOrderBy('LOWER(t.label)', \SortDirection::Ascending) // Then order other matching tags alphabetically
             ->setParameter('label', '%' . $string . '%')
             ->setParameter('startWith', $string . '%')
             ->setMaxResults(5)
@@ -142,7 +141,7 @@ class TagRepository extends ServiceEntityRepository
             ->createQueryBuilder('t')
             ->leftJoin('t.items', 'i')
             ->where('i.collection = :collection')
-            ->orderBy('t.label', Order::Ascending->value)
+            ->orderBy('t.label', \SortDirection::Ascending)
             ->groupBy('t.id')
             ->having('count(i.id) =
                 (SELECT COUNT(i2.id)
@@ -167,7 +166,7 @@ class TagRepository extends ServiceEntityRepository
             ->from(Tag::class, 't')
             ->leftJoin('t.items', 'i')
             ->groupBy('t.id')
-            ->orderBy('itemCount', Order::Descending->value)
+            ->orderBy('itemCount', \SortDirection::Descending)
             ->setParameter('totalItems', $itemsCount)
         ;
 
@@ -196,7 +195,7 @@ class TagRepository extends ServiceEntityRepository
             ->createQueryBuilder()
             ->select('DISTINCT t, LENGTH(t.label) as HIDDEN length')
             ->from(Tag::class, 't')
-            ->orderBy('length', Order::Descending->value)
+            ->orderBy('length', \SortDirection::Descending)
             ->getQuery()
             ->getArrayResult()
         ;
@@ -226,7 +225,7 @@ class TagRepository extends ServiceEntityRepository
             ->leftJoin('t.items', 'i')
             ->where('i.id IN (:itemIds)')
             ->andWhere('t.id != :tag')
-            ->orderBy('t.label', Order::Ascending->value)
+            ->orderBy('t.label', \SortDirection::Ascending)
             ->setParameter('tag', $tag->getId())
             ->setParameter('itemIds', $itemIds)
             ->getQuery()

@@ -14,7 +14,6 @@ use App\Model\Search\Search;
 use App\Service\ArraySorter;
 use App\Service\SearchNormalizer;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Common\Collections\Order;
 use Doctrine\Persistence\ManagerRegistry;
 
 class ItemRepository extends ServiceEntityRepository
@@ -90,7 +89,7 @@ class ItemRepository extends ServiceEntityRepository
             ->createQueryBuilder('i')
             ->leftJoin('i.loans', 'l')
             ->addSelect('l')
-            ->orderBy('i.name', Order::Ascending->value)
+            ->orderBy('i.name', \SortDirection::Ascending)
         ;
 
         if (\is_string($search->getTerm()) && $search->getTerm() !== '') {
@@ -170,8 +169,8 @@ class ItemRepository extends ServiceEntityRepository
             ->createQueryBuilder('i')
             ->addSelect('(CASE WHEN i.normalizedName LIKE :startWith THEN 0 ELSE 1 END) AS HIDDEN startWithOrder')
             ->andWhere('i.normalizedName LIKE :name')
-            ->orderBy('startWithOrder', Order::Ascending->value) // Order items starting with the search term first
-            ->addOrderBy('LOWER(i.name)', Order::Ascending->value) // Then order other matching items alphabetically
+            ->orderBy('startWithOrder', \SortDirection::Ascending) // Order items starting with the search term first
+            ->addOrderBy('LOWER(i.name)', \SortDirection::Ascending) // Then order other matching items alphabetically
             ->setParameter('name', '%' . $string . '%')
             ->setParameter('startWith', $string . '%')
             ->setMaxResults(5)
@@ -187,7 +186,7 @@ class ItemRepository extends ServiceEntityRepository
             ->leftJoin('i.data', 'd')
             ->addSelect('d')
             ->andWhere('d.type = :type')
-            ->orderBy('i.name', Order::Ascending->value)
+            ->orderBy('i.name', \SortDirection::Ascending)
             ->setParameter('type', DatumTypeEnum::TYPE_SIGN)
             ->getQuery()
             ->getResult()

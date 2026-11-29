@@ -37,7 +37,7 @@ class ScrapingWishType extends AbstractType
                     return $er->createQueryBuilder('s')
                         ->where('s.type = :type')
                         ->setParameter('type', ScraperTypeEnum::TYPE_WISH)
-                        ->orderBy('s.name', 'ASC')
+                        ->orderBy('s.name', \SortDirection::Ascending)
                     ;
                 },
                 'choice_label' => 'name',

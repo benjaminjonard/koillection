@@ -1,8 +1,9 @@
 framework:
     default_locale: '%default_locale%'
     enabled_locales: ['en', 'fr', 'es', 'de', 'it', 'nl', 'pl', 'pt', 'pt_BR', 'ru', 'zh']
-    translator:
-        paths:
-            - '%kernel.project_dir%/translations/'
-        fallbacks:
-            - '%default_locale%'
+
+translation:
+    paths:
+        - '%kernel.project_dir%/translations/'
+    fallbacks:
+        - '%default_locale%'
