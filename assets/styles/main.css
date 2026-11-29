@@ -1470,7 +1470,8 @@ img[data-src] {
 }
 
 .tag-description {
-    overflow: auto;
+    display: flow-root;
+    overflow-wrap: anywhere;
 }
 
 .tag-description a {

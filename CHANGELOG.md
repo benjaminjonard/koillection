@@ -1,6 +1,55 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [1.9.0] / 2026-11-29
+:warning:
+- `APP_SECRET`, `JWT_PASSPHRASE` and `DB_*` env variables are now mandatory when using Docker (benjaminjonard)
+- MySQL and MariaDB support will be dropped in 1.10:
+
+Koillection will only support PostgreSQL starting with version 1.10 (it should be released by the end of 2027). If you are using MySQL or MariaDB, you need to migrate your data to PostgreSQL before upgrading to 1.10, see [Migrating from MySQL and MariaDB wiki](https://github.com/benjaminjonard/koillection/wiki/Migrating-from-MySQL-and-MariaDB).
+
+### Features
+- Add CSV import, processed in the background, with a new Imports page, see [Imports wiki](https://github.com/benjaminjonard/koillection/wiki/Imports) (benjaminjonard)
+- Prefill CSV import mapping from column headers (benjaminjonard)
+- Add image archive upload on import (benjaminjonard)
+- Allow admins to disable scraping and import for the whole instance or for a user (benjaminjonard)
+- Add Branding section to Admin configuration, allows admins to change the name and logo (benjaminjonard)
+- Add a description to items with markdown support (benjaminjonard)
+- Add a new markdown datum type (benjaminjonard)
+- Add wish sorting in wishlist (benjaminjonard)
+- Add a first day of the week setting for date pickers (benjaminjonard)
+- Add a button to remove the image of items, tags and wishes (benjaminjonard)
+- Add price type to item scrapers (benjaminjonard)
+- Show the collection path of related items (benjaminjonard)
+- Make search accent-insensitive on every database (benjaminjonard)
+- Add `app:migrate-from-mysql` command to migrate from MySQL/MariaDB to PostgreSQL, see [Migrating from MySQL and MariaDB wiki](https://github.com/benjaminjonard/koillection/wiki/Migrating-from-MySQL-and-MariaDB) (benjaminjonard)
+
+### Fixes
+- Fix stored XSS in lightbox captions and tag category select (benjaminjonard)
+- Fix private datum leaks in shared autocomplete and collection price (benjaminjonard)
+- Enforce mime type check on API (benjaminjonard)
+- Fix Doctrine filters leaking between requests in FrankenPHP worker mode (benjaminjonard)
+- Prevent logged-in pages from being cached and show a clear error on expired sessions (benjaminjonard)
+- Fix collection counters not refreshed after asynchronous imports (benjaminjonard)
+- Fix item page crash when a video file is missing (benjaminjonard)
+- Fix field order issue on templates (benjaminjonard)
+- Fix templates labels (benjaminjonard)
+- Fix duplicated datum label errors (benjaminjonard)
+- Fix scraper image overriding manually provided image (benjaminjonard)
+- Show the error when scraping fails with an HTTP error or a non-JSON response (benjaminjonard)
+- Match scraped country names in english and convert alpha-3 codes (benjaminjonard)
+- Let the HTTP client handle response compression in JSON scrapers (benjaminjonard)
+- Attempt to fix uploads on iOS 26.5 (benjaminjonard)
+- Prevent error messages about database platform mismatch during migrations (benjaminjonard)
+
+### Miscellaneous
+- Rework price computations to improve performances on big collections (benjaminjonard)
+- Rebuild the Docker image when the FrankenPHP base image is updated (benjaminjonard)
+- Upgrade Materialize to 2.4.0 (benjaminjonard)
+- Update to PHP 8.6 (benjaminjonard)
+- Update to Symfony 8.2 and JS dependencies, fix CVEs (benjaminjonard)
+- Update translations, thanks to all contributors on [Crowdin](https://crowdin.com/project/koillection)
+
 ## [1.8.6] / 2026-11-14
 Security release
 
