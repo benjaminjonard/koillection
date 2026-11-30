@@ -15,6 +15,9 @@ final readonly class CollectionView
     public function __construct(
         public string $id,
         public ?string $title,
+        public ?string $visibility,
+        public ?string $color,
+        public ?string $image,
         public ?string $parentId,
         public ?string $ownerId,
         public array $data,

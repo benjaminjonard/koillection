@@ -31,5 +31,11 @@ services:
 
 when@test:
     services:
+        App\Plugin\Writer\:
+            resource: '../src/Plugin/Writer'
+            autowire: true
+            autoconfigure: true
+            public: true
+
         App\Tests\Factory\:
             resource: '../tests/Factory'

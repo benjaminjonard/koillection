@@ -6,6 +6,7 @@ namespace App\Tests\App\Plugin;
 
 use App\Entity\Item;
 use App\Enum\DatumTypeEnum;
+use App\Enum\VisibilityEnum;
 use App\Plugin\Dto\DatumInput;
 use App\Plugin\Event\CollectionCreated;
 use App\Plugin\Event\CollectionDeleted;
@@ -101,6 +102,31 @@ class DomainEventsTest extends AppTestCase
         $this->assertSame('10', $datumChanged->before?->value);
         $this->assertSame('12', $datumChanged->after?->value);
         $this->assertSame('CAD', $datumChanged->after?->currency);
+    }
+
+    public function test_visibility_change_is_visible_in_before_and_after(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $collection = CollectionFactory::createOne(['owner' => $user]);
+        $view = $this->itemWriter->create($collection->getId(), 'Coin', [new DatumInput('Year', DatumTypeEnum::TYPE_NUMBER, '1987')]);
+        $item = $this->em->find(Item::class, $view->id);
+        $this->events = [];
+
+        // Act
+        $item->setVisibility(VisibilityEnum::VISIBILITY_PRIVATE);
+        $item->getData()->first()->setVisibility(VisibilityEnum::VISIBILITY_PRIVATE);
+        $this->em->flush();
+
+        // Assert
+        $itemUpdated = $this->only(ItemUpdated::class);
+        $this->assertSame(['visibility'], $itemUpdated->changedFields);
+        $this->assertSame(VisibilityEnum::VISIBILITY_PUBLIC, $itemUpdated->before->visibility);
+        $this->assertSame(VisibilityEnum::VISIBILITY_PRIVATE, $itemUpdated->after->visibility);
+
+        $datumChanged = $this->only(DatumChanged::class);
+        $this->assertSame(VisibilityEnum::VISIBILITY_PUBLIC, $datumChanged->before?->visibility);
+        $this->assertSame(VisibilityEnum::VISIBILITY_PRIVATE, $datumChanged->after?->visibility);
     }
 
     public function test_item_deletion_dispatches_last_known_state(): void

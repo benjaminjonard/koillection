@@ -195,7 +195,7 @@ class Datum implements VisibleInterface, \Stringable
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['datum:read'])]
-    private \DateTimeImmutable $createdAt;
+    private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['datum:read'])]

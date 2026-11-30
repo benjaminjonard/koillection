@@ -10,7 +10,6 @@ use App\Plugin\Dto\DatumInput;
 use App\Plugin\Dto\ItemView;
 use App\Plugin\Mapper\ViewMapper;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
 use Symfony\Component\Validator\Exception\ValidationFailedException;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -21,7 +20,6 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
  * user may modify the target collection or item. Domain events are dispatched by
  * DomainEventsListener after the flush, like for any other write path.
  */
-#[Autoconfigure(public: true)]
 final readonly class ItemWriter
 {
     public function __construct(

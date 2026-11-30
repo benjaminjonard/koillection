@@ -10,7 +10,6 @@ use App\Plugin\Dto\CollectionView;
 use App\Plugin\Dto\DatumInput;
 use App\Plugin\Mapper\ViewMapper;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
 use Symfony\Component\Validator\Exception\ValidationFailedException;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -19,7 +18,6 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
  *
  * Like ItemWriter, it does not check permissions: that is the calling plugin's job.
  */
-#[Autoconfigure(public: true)]
 final readonly class CollectionWriter
 {
     public function __construct(

@@ -22,10 +22,13 @@ final class ViewMapper
             id: (string) $item->getId(),
             name: $item->getName(),
             quantity: $item->getQuantity() ?? 1,
+            description: $item->getDescription(),
+            visibility: $item->getVisibility(),
+            image: $item->getImage(),
             collectionId: $item->getCollection()?->getId(),
             ownerId: $item->getOwner()?->getId(),
             data: $this->data($item->getData()),
-            createdAt: $this->createdAt($item),
+            createdAt: $item->getCreatedAt(),
             updatedAt: $item->getUpdatedAt(),
         );
     }
@@ -35,6 +38,9 @@ final class ViewMapper
         return new CollectionView(
             id: (string) $collection->getId(),
             title: $collection->getTitle(),
+            visibility: $collection->getVisibility(),
+            color: $collection->getColor(),
+            image: $collection->getImage(),
             parentId: $collection->getParent()?->getId(),
             ownerId: $collection->getOwner()?->getId(),
             data: $this->data($collection->getData()),
@@ -52,6 +58,10 @@ final class ViewMapper
             value: $datum->getValue(),
             currency: $datum->getCurrency(),
             position: $datum->getPosition(),
+            visibility: $datum->getVisibility(),
+            image: $datum->getImage(),
+            file: $datum->getFile(),
+            video: $datum->getVideo(),
             itemId: $datum->getItem()?->getId(),
             collectionId: $datum->getCollection()?->getId(),
         );
@@ -74,9 +84,4 @@ final class ViewMapper
         return $views;
     }
 
-    private function createdAt(Item $item): ?\DateTimeImmutable
-    {
-        // createdAt is a non-nullable typed property only set on persist
-        return new \ReflectionProperty(Item::class, 'createdAt')->isInitialized($item) ? $item->getCreatedAt() : null;
-    }
 }

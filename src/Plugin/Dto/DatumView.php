@@ -16,6 +16,10 @@ final readonly class DatumView
         public ?string $value,
         public ?string $currency,
         public ?int $position,
+        public ?string $visibility,
+        public ?string $image,
+        public ?string $file,
+        public ?string $video,
         public ?string $itemId,
         public ?string $collectionId,
     ) {

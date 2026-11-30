@@ -46,7 +46,7 @@ final class DomainEventsListener implements ResetInterface
 
     private const array COLLECTION_FIELDS = ['title', 'parent', 'visibility', 'color', 'image'];
 
-    private const array DATUM_FIELDS = ['label', 'type', 'value', 'currency', 'position', 'item', 'collection', 'image', 'file', 'video'];
+    private const array DATUM_FIELDS = ['label', 'type', 'value', 'currency', 'position', 'item', 'collection', 'visibility', 'image', 'file', 'video'];
 
     /** @var list<object> */
     private array $pending = [];
@@ -123,6 +123,9 @@ final class DomainEventsListener implements ResetInterface
             id: $after->id,
             name: \array_key_exists('name', $changeset) ? $changeset['name'][0] : $after->name,
             quantity: \array_key_exists('quantity', $changeset) ? (int) $changeset['quantity'][0] : $after->quantity,
+            description: \array_key_exists('description', $changeset) ? $changeset['description'][0] : $after->description,
+            visibility: \array_key_exists('visibility', $changeset) ? $changeset['visibility'][0] : $after->visibility,
+            image: \array_key_exists('image', $changeset) ? $changeset['image'][0] : $after->image,
             collectionId: \array_key_exists('collection', $changeset) ? $changeset['collection'][0]?->getId() : $after->collectionId,
             ownerId: $after->ownerId,
             data: $after->data,
@@ -144,6 +147,9 @@ final class DomainEventsListener implements ResetInterface
         $before = new CollectionView(
             id: $after->id,
             title: \array_key_exists('title', $changeset) ? $changeset['title'][0] : $after->title,
+            visibility: \array_key_exists('visibility', $changeset) ? $changeset['visibility'][0] : $after->visibility,
+            color: \array_key_exists('color', $changeset) ? $changeset['color'][0] : $after->color,
+            image: \array_key_exists('image', $changeset) ? $changeset['image'][0] : $after->image,
             parentId: \array_key_exists('parent', $changeset) ? $changeset['parent'][0]?->getId() : $after->parentId,
             ownerId: $after->ownerId,
             data: $after->data,
@@ -169,6 +175,10 @@ final class DomainEventsListener implements ResetInterface
             value: \array_key_exists('value', $changeset) ? $changeset['value'][0] : $after->value,
             currency: \array_key_exists('currency', $changeset) ? $changeset['currency'][0] : $after->currency,
             position: \array_key_exists('position', $changeset) ? $changeset['position'][0] : $after->position,
+            visibility: \array_key_exists('visibility', $changeset) ? $changeset['visibility'][0] : $after->visibility,
+            image: \array_key_exists('image', $changeset) ? $changeset['image'][0] : $after->image,
+            file: \array_key_exists('file', $changeset) ? $changeset['file'][0] : $after->file,
+            video: \array_key_exists('video', $changeset) ? $changeset['video'][0] : $after->video,
             itemId: \array_key_exists('item', $changeset) ? $changeset['item'][0]?->getId() : $after->itemId,
             collectionId: \array_key_exists('collection', $changeset) ? $changeset['collection'][0]?->getId() : $after->collectionId,
         );
