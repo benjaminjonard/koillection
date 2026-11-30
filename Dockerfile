@@ -86,6 +86,6 @@ EXPOSE 443
 
 WORKDIR /app/public
 
-HEALTHCHECK CMD curl --fail http://localhost:80/ || exit 1
+HEALTHCHECK CMD case "$FRANKENPHP_SERVER_NAME" in :[0-9]*) PORT="${FRANKENPHP_SERVER_NAME#:}" ;; *) PORT=80 ;; esac ; curl --fail "http://localhost:$PORT/" || exit 1
 
 ENTRYPOINT ["sh", "/app/public/docker/entrypoint.sh" ]

@@ -4,6 +4,9 @@ set -e
 
 if [ "$(id -u)" -eq 0 ]; then
     RUN_AS_USER="setpriv --reuid $USER --regid $USER --init-groups"
+    if [ $(( 0x$(awk '/^CapBnd/ {print $2}' /proc/self/status) >> 10 & 1 )) -eq 1 ]; then
+        RUN_AS_USER="$RUN_AS_USER --inh-caps +net_bind_service --ambient-caps +net_bind_service"
+    fi
 else
     RUN_AS_USER=""
 fi
