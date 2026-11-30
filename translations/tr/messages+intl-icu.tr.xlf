@@ -1027,5 +1027,11 @@
         <target>Ara</target>
       </segment>
     </unit>
+    <unit id="pVz4hQe" name="message.entity_is_private">
+      <segment state="translated">
+        <source>This page is private, you can't share it. Change its visibility (or the visibility of its parent) to share it.</source>
+        <target>Bu sayfa gizli, paylaşamazsınız. Paylaşmak için görünürlüğünü (veya üst öğesinin görünürlüğünü) değiştirin.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

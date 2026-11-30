@@ -3181,5 +3181,11 @@
         <target>Import</target>
       </segment>
     </unit>
+    <unit id="pVz4hQe" name="message.entity_is_private">
+      <segment state="translated">
+        <source>This page is private, you can't share it. Change its visibility (or the visibility of its parent) to share it.</source>
+        <target>Denne side er privat, du kan ikke dele den. Skift dens synlighed (eller dens overordnedes synlighed) for at dele den.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -4303,5 +4303,11 @@
         <target>Select at least one item to import</target>
       </segment>
     </unit>
+    <unit id="pVz4hQe" name="message.entity_is_private">
+      <segment state="translated">
+        <source>This page is private, you can't share it. Change its visibility (or the visibility of its parent) to share it.</source>
+        <target>This page is private, you can't share it. Change its visibility (or the visibility of its parent) to share it.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

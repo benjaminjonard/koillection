@@ -3970,5 +3970,11 @@
         <target>Fout</target>
       </segment>
     </unit>
+    <unit id="pVz4hQe" name="message.entity_is_private">
+      <segment state="translated">
+        <source>This page is private, you can't share it. Change its visibility (or the visibility of its parent) to share it.</source>
+        <target>Deze pagina is privé, je kan ze niet delen. Wijzig de zichtbaarheid (of die van het bovenliggende item) om ze te delen.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
