@@ -11,10 +11,6 @@ framework:
     php_errors:
         log: true
 
-http_client:
-    default_options:
-        http_version: '2.0'
-
 property_info:
     with_constructor_extractor: true
 
