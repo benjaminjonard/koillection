@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [1.9.1] / 2026-11-30
+### Fixes
+- Fix Docker image failing to bind port 80 on old kernels (benjaminjonard)
+- Fix scrapers failing with an HTTP/2 protocol error (benjaminjonard)
+
 ## [1.9.0] / 2026-11-29
 :warning:
 - `APP_SECRET`, `JWT_PASSPHRASE` and `DB_*` env variables are now mandatory when using Docker (benjaminjonard)
