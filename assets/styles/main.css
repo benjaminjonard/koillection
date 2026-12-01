@@ -1457,6 +1457,7 @@ img[data-src] {
 
 .chip:hover {
     background-color: #e4e4e4;
+    color: rgba(0,0,0,.6);
 }
 
 .chip a {
@@ -1467,6 +1468,10 @@ img[data-src] {
 
 .chip i {
     color: rgba(0, 0, 0, 0.6);
+}
+
+.chip .close:hover {
+    background-color: transparent;
 }
 
 .tag-description {

@@ -33,6 +33,7 @@ export default class extends Controller {
         }
 
         this.formInputTarget.value = JSON.stringify(existingTags);
+        chip.remove();
     }
 
     preventDefault(event) {
