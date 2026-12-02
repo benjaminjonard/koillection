@@ -3967,5 +3967,11 @@
         <target>错误</target>
       </segment>
     </unit>
+    <unit id="pVz4hQe" name="message.entity_is_private">
+      <segment state="translated">
+        <source>This page is private, you can't share it. Change its visibility (or the visibility of its parent) to share it.</source>
+        <target>此页面为私有，无法分享。请更改其可见性（或其上级的可见性）后再分享。</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

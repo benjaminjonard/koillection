@@ -3967,5 +3967,11 @@
         <target>Error</target>
       </segment>
     </unit>
+    <unit id="pVz4hQe" name="message.entity_is_private">
+      <segment state="translated">
+        <source>This page is private, you can't share it. Change its visibility (or the visibility of its parent) to share it.</source>
+        <target>Esta página es privada, no puedes compartirla. Cambia su visibilidad (o la de su elemento padre) para compartirla.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
