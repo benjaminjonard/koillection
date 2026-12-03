@@ -38,6 +38,24 @@ class CollectionApiTest extends ApiTestCase
         $this->assertMatchesResourceCollectionJsonSchema(Collection::class);
     }
 
+    public function test_get_collections_filtered_by_title(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        CollectionFactory::createOne(['title' => 'Frieren', 'owner' => $user]);
+        $collection = CollectionFactory::createOne(['title' => 'Frieren Édition collector', 'owner' => $user]);
+        CollectionFactory::createOne(['title' => 'Abe Tsukasa', 'owner' => $user]);
+
+        // Act
+        $response = $this->createClientWithCredentials($user)->request('GET', '/api/collections?title=EDITION');
+        $data = $response->toArray();
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(1, $data['totalItems']);
+        $this->assertSame($collection->getId(), $data['member'][0]['id']);
+    }
+
     public function test_get_collection(): void
     {
         // Arrange
@@ -71,6 +89,25 @@ class CollectionApiTest extends ApiTestCase
         $this->assertSame(3, $data['totalItems']);
         $this->assertCount(3, $data['member']);
         $this->assertMatchesResourceCollectionJsonSchema(Collection::class);
+    }
+
+    public function test_get_collection_children_filtered_by_title(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $collection = CollectionFactory::createOne(['owner' => $user]);
+        CollectionFactory::createOne(['title' => 'Frieren', 'parent' => $collection, 'owner' => $user]);
+        $child = CollectionFactory::createOne(['title' => 'Frieren Édition collector', 'parent' => $collection, 'owner' => $user]);
+        CollectionFactory::createOne(['title' => 'Abe Tsukasa', 'parent' => $collection, 'owner' => $user]);
+
+        // Act
+        $response = $this->createClientWithCredentials($user)->request('GET', '/api/collections/' . $collection->getId() . '/children?title=EDITION');
+        $data = $response->toArray();
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(1, $data['totalItems']);
+        $this->assertSame($child->getId(), $data['member'][0]['id']);
     }
 
     public function test_get_collection_parent(): void
@@ -107,6 +144,25 @@ class CollectionApiTest extends ApiTestCase
         $this->assertSame(3, $data['totalItems']);
         $this->assertCount(3, $data['member']);
         $this->assertMatchesResourceCollectionJsonSchema(Item::class);
+    }
+
+    public function test_get_collection_items_filtered_by_name(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $collection = CollectionFactory::createOne(['owner' => $user]);
+        ItemFactory::createOne(['name' => 'Frieren #1', 'collection' => $collection, 'owner' => $user]);
+        $item = ItemFactory::createOne(['name' => 'Frieren #2 Édition collector', 'collection' => $collection, 'owner' => $user]);
+        ItemFactory::createOne(['name' => 'Frieren #3', 'collection' => $collection, 'owner' => $user]);
+
+        // Act
+        $response = $this->createClientWithCredentials($user)->request('GET', '/api/collections/' . $collection->getId() . '/items?name=EDITION');
+        $data = $response->toArray();
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(1, $data['totalItems']);
+        $this->assertSame($item->getId(), $data['member'][0]['id']);
     }
 
     public function test_get_collection_data(): void

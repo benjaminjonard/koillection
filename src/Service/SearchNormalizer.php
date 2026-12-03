@@ -25,6 +25,11 @@ class SearchNormalizer
         ;
     }
 
+    public static function normalizeQueryValue(mixed $value): mixed
+    {
+        return \is_string($value) ? self::normalize($value) : $value;
+    }
+
     public static function normalizeList(string $json): string
     {
         $values = json_decode($json, true);

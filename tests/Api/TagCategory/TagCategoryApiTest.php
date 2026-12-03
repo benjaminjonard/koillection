@@ -71,6 +71,25 @@ class TagCategoryApiTest extends ApiTestCase
         $this->assertMatchesResourceCollectionJsonSchema(Tag::class);
     }
 
+    public function test_get_tag_category_tags_filtered_by_label(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $category = TagCategoryFactory::createOne(['owner' => $user]);
+        TagFactory::createOne(['label' => 'Frieren', 'category' => $category, 'owner' => $user]);
+        $tag = TagFactory::createOne(['label' => 'Abe Tsukasa', 'category' => $category, 'owner' => $user]);
+        TagFactory::createOne(['label' => '2020', 'category' => $category, 'owner' => $user]);
+
+        // Act
+        $response = $this->createClientWithCredentials($user)->request('GET', '/api/tag_categories/' . $category->getId() . '/tags?label=tsukasa');
+        $data = $response->toArray();
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(1, $data['totalItems']);
+        $this->assertSame($tag->getId(), $data['member'][0]['id']);
+    }
+
     public function test_post_tag_category(): void
     {
         // Arrange

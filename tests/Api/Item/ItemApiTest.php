@@ -43,6 +43,25 @@ class ItemApiTest extends ApiTestCase
         $this->assertMatchesResourceCollectionJsonSchema(Item::class);
     }
 
+    public function test_get_items_filtered_by_name(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $collection = CollectionFactory::createOne(['owner' => $user]);
+        ItemFactory::createOne(['name' => 'Frieren #1', 'collection' => $collection, 'owner' => $user]);
+        $item = ItemFactory::createOne(['name' => 'Frieren #2 Édition collector', 'collection' => $collection, 'owner' => $user]);
+        ItemFactory::createOne(['name' => 'Frieren #3', 'collection' => $collection, 'owner' => $user]);
+
+        // Act
+        $response = $this->createClientWithCredentials($user)->request('GET', '/api/items?name=EDITION');
+        $data = $response->toArray();
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(1, $data['totalItems']);
+        $this->assertSame($item->getId(), $data['member'][0]['id']);
+    }
+
     public function test_get_item(): void
     {
         // Arrange
@@ -136,6 +155,29 @@ class ItemApiTest extends ApiTestCase
         $this->assertMatchesResourceCollectionJsonSchema(Item::class);
     }
 
+    public function test_get_item_related_items_filtered_by_name(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $collection = CollectionFactory::createOne(['owner' => $user]);
+        $relatedItem = ItemFactory::createOne(['name' => 'Frieren #2 Édition collector', 'collection' => $collection, 'owner' => $user]);
+        $relatedItems = [
+            ItemFactory::createOne(['name' => 'Frieren #1', 'collection' => $collection, 'owner' => $user]),
+            $relatedItem,
+            ItemFactory::createOne(['name' => 'Frieren #3', 'collection' => $collection, 'owner' => $user]),
+        ];
+        $item = ItemFactory::createOne(['collection' => $collection, 'relatedItems' => $relatedItems, 'owner' => $user]);
+
+        // Act
+        $response = $this->createClientWithCredentials($user)->request('GET', '/api/items/' . $item->getId() . '/related_items?name=EDITION');
+        $data = $response->toArray();
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(1, $data['totalItems']);
+        $this->assertSame($relatedItem->getId(), $data['member'][0]['id']);
+    }
+
     public function test_get_item_tags(): void
     {
         // Arrange
@@ -153,6 +195,29 @@ class ItemApiTest extends ApiTestCase
         $this->assertSame(3, $data['totalItems']);
         $this->assertCount(3, $data['member']);
         $this->assertMatchesResourceCollectionJsonSchema(Tag::class);
+    }
+
+    public function test_get_item_tags_filtered_by_label(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $collection = CollectionFactory::createOne(['owner' => $user]);
+        $tag = TagFactory::createOne(['label' => 'Abe Tsukasa', 'owner' => $user]);
+        $tags = [
+            TagFactory::createOne(['label' => 'Frieren', 'owner' => $user]),
+            $tag,
+            TagFactory::createOne(['label' => '2020', 'owner' => $user]),
+        ];
+        $item = ItemFactory::createOne(['collection' => $collection, 'tags' => $tags, 'owner' => $user]);
+
+        // Act
+        $response = $this->createClientWithCredentials($user)->request('GET', '/api/items/' . $item->getId() . '/tags?label=tsukasa');
+        $data = $response->toArray();
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(1, $data['totalItems']);
+        $this->assertSame($tag->getId(), $data['member'][0]['id']);
     }
 
     public function test_post_item(): void

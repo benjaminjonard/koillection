@@ -15,17 +15,17 @@
         "ext-intl": "*",
         "ext-json": "*",
         "api-platform/core": "5.0.9",
-        "chrome-php/chrome": "1.16.3",
+        "chrome-php/chrome": "1.17.0",
         "composer/semver": "3.6.0",
         "doctrine/dbal": "4.6.0",
         "doctrine/doctrine-bundle": "3.4.2",
         "doctrine/doctrine-migrations-bundle": "4.0.1",
         "doctrine/orm": "3.8.0",
         "doctrine/persistence": "4.2.1",
-        "league/commonmark": "2.10.10",
+        "league/commonmark": "2.10.11",
         "lexik/jwt-authentication-bundle": "3.2.0",
         "maennchen/zipstream-php": "3.2.2",
-        "mtdowling/jmespath.php": "2.10.0",
+        "mtdowling/jmespath.php": "2.11.0",
         "nelmio/cors-bundle": "2.6.1",
         "symfony/asset": "8.2.0",
         "symfony/browser-kit": "8.2.0",
@@ -79,7 +79,7 @@
         "brianium/paratest": "7.30.0",
         "dama/doctrine-test-bundle": "8.8.0",
         "friendsofphp/php-cs-fixer": "3.95.32",
-        "igor-php/igor-php": "0.11.0",
+        "igor-php/igor-php": "0.12.0",
         "justinrainbow/json-schema": "6.16.0",
         "phpunit/php-code-coverage": "14.5.2",
         "phpunit/phpunit": "13.4.8",
@@ -87,7 +87,7 @@
         "symfony/stopwatch": "8.2.0",
         "symfony/var-dumper": "8.2.0",
         "symfony/web-profiler-bundle": "8.2.0",
-        "zenstruck/foundry": "2.17.0"
+        "zenstruck/foundry": "2.17.1"
     },
     "config": {
         "allow-plugins": {

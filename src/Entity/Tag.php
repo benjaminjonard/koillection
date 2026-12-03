@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -13,6 +14,7 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use App\Attribute\Upload;
 use App\Entity\Interfaces\BreadcrumbableInterface;
@@ -40,15 +42,15 @@ use Symfony\Component\Validator\Constraints as Assert;
         new Put(),
         new Delete(),
         new Patch(),
-        new GetCollection(),
+        new GetCollection(parameters: ['label' => new QueryParameter(filter: new PartialSearchFilter(caseSensitive: true), property: 'normalizedLabel', castToNativeType: true, castFn: [SearchNormalizer::class, 'normalizeQueryValue'])]),
         new Post(),
         new Post(uriTemplate: '/tags/{id}/image', denormalizationContext: ['groups' => ['tag:image']], validationContext: ['groups' => ['Default', 'tag:image']], inputFormats: ['multipart' => ['multipart/form-data']], openapi: new OpenApiOperation(summary: 'Upload the Tag image.')),
     ],
     denormalizationContext: ['groups' => ['tag:write']],
     normalizationContext: ['groups' => ['tag:read']]
 )]
-#[ApiResource(uriTemplate: '/items/{id}/tags', uriVariables: ['id' => new Link(fromClass: Item::class, fromProperty: 'tags')], normalizationContext: ['groups' => ['tag:read']], operations: [new GetCollection()])]
-#[ApiResource(uriTemplate: '/tag_categories/{id}/tags', uriVariables: ['id' => new Link(fromClass: TagCategory::class, fromProperty: 'tags')], normalizationContext: ['groups' => ['tag:read']], operations: [new GetCollection()])]
+#[ApiResource(uriTemplate: '/items/{id}/tags', uriVariables: ['id' => new Link(fromClass: Item::class, fromProperty: 'tags')], normalizationContext: ['groups' => ['tag:read']], operations: [new GetCollection(parameters: ['label' => new QueryParameter(filter: new PartialSearchFilter(caseSensitive: true), property: 'normalizedLabel', castToNativeType: true, castFn: [SearchNormalizer::class, 'normalizeQueryValue'])])])]
+#[ApiResource(uriTemplate: '/tag_categories/{id}/tags', uriVariables: ['id' => new Link(fromClass: TagCategory::class, fromProperty: 'tags')], normalizationContext: ['groups' => ['tag:read']], operations: [new GetCollection(parameters: ['label' => new QueryParameter(filter: new PartialSearchFilter(caseSensitive: true), property: 'normalizedLabel', castToNativeType: true, castFn: [SearchNormalizer::class, 'normalizeQueryValue'])])])]
 class Tag implements BreadcrumbableInterface, LoggableInterface, \Stringable
 {
     #[ORM\Id]

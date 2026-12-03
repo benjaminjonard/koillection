@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -13,6 +14,7 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use App\Attribute\Upload;
 use App\Entity\Interfaces\BreadcrumbableInterface;
@@ -46,18 +48,18 @@ use Symfony\Component\Validator\Constraints as Assert;
         new Put(),
         new Delete(),
         new Patch(),
-        new GetCollection(),
+        new GetCollection(parameters: ['name' => new QueryParameter(filter: new PartialSearchFilter(caseSensitive: true), property: 'normalizedName', castToNativeType: true, castFn: [SearchNormalizer::class, 'normalizeQueryValue'])]),
         new Post(),
         new Post(uriTemplate: '/items/{id}/image', denormalizationContext: ['groups' => ['item:image']], validationContext: ['groups' => ['Default', 'item:image']], inputFormats: ['multipart' => ['multipart/form-data']], openapi: new OpenApiOperation(summary: 'Upload the Item image.'))
     ],
     denormalizationContext: ['groups' => ['item:write']],
     normalizationContext: ['groups' => ['item:read']]
 )]
-#[ApiResource(uriTemplate: '/collections/{id}/items', uriVariables: ['id' => new Link(fromClass: Collection::class, fromProperty: 'items')], normalizationContext: ['groups' => ['item:read']], operations: [new GetCollection()])]
+#[ApiResource(uriTemplate: '/collections/{id}/items', uriVariables: ['id' => new Link(fromClass: Collection::class, fromProperty: 'items')], normalizationContext: ['groups' => ['item:read']], operations: [new GetCollection(parameters: ['name' => new QueryParameter(filter: new PartialSearchFilter(caseSensitive: true), property: 'normalizedName', castToNativeType: true, castFn: [SearchNormalizer::class, 'normalizeQueryValue'])])])]
 #[ApiResource(uriTemplate: '/data/{id}/item', uriVariables: ['id' => new Link(fromClass: Datum::class, fromProperty: 'item')], normalizationContext: ['groups' => ['item:read']], operations: [new Get()])]
-#[ApiResource(uriTemplate: '/items/{id}/related_items', uriVariables: ['id' => new Link(fromClass: Item::class, fromProperty: 'relatedItems')], normalizationContext: ['groups' => ['item:read']], operations: [new GetCollection()])]
+#[ApiResource(uriTemplate: '/items/{id}/related_items', uriVariables: ['id' => new Link(fromClass: Item::class, fromProperty: 'relatedItems')], normalizationContext: ['groups' => ['item:read']], operations: [new GetCollection(parameters: ['name' => new QueryParameter(filter: new PartialSearchFilter(caseSensitive: true), property: 'normalizedName', castToNativeType: true, castFn: [SearchNormalizer::class, 'normalizeQueryValue'])])])]
 #[ApiResource(uriTemplate: '/loans/{id}/item', uriVariables: ['id' => new Link(fromClass: Loan::class, fromProperty: 'item')], normalizationContext: ['groups' => ['item:read']], operations: [new Get()])]
-#[ApiResource(uriTemplate: '/tags/{id}/items', uriVariables: ['id' => new Link(fromClass: Tag::class, fromProperty: 'items', toProperty: 'tags')], normalizationContext: ['groups' => ['item:read']], operations: [new GetCollection()])]
+#[ApiResource(uriTemplate: '/tags/{id}/items', uriVariables: ['id' => new Link(fromClass: Tag::class, fromProperty: 'items', toProperty: 'tags')], normalizationContext: ['groups' => ['item:read']], operations: [new GetCollection(parameters: ['name' => new QueryParameter(filter: new PartialSearchFilter(caseSensitive: true), property: 'normalizedName', castToNativeType: true, castFn: [SearchNormalizer::class, 'normalizeQueryValue'])])])]
 class Item implements BreadcrumbableInterface, LoggableInterface, CacheableInterface, VisibleInterface, \Stringable
 {
     use VisibleTrait;
@@ -233,7 +235,7 @@ class Item implements BreadcrumbableInterface, LoggableInterface, CacheableInter
 
     public function isCurrentlyLoaned(): bool
     {
-        return array_any($this->loans->toArray(), fn($loan) => $loan->getReturnedAt() === null);
+        return array_any($this->loans->toArray(), fn ($loan) => $loan->getReturnedAt() === null);
     }
 
     #[\Override]
