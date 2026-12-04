@@ -63,5 +63,32 @@
                 </div>
             {{ form_end(form) }}
         </div>
+
+        {% if isOidcEnabled() %}
+            <div class="block-element">
+                <div class="row">
+                    <h2 class="header s12 l5 offset-l1 xl4 offset-xl2">{{ oidcProviderName() }}</h2>
+                </div>
+
+                <div class="row">
+                    <div class="s12 l10 offset-l1 xl8 offset-xl2">
+                        {% if app.user.oidcSub is not null %}
+                            <p>{{ 'message.oidc.account_linked'|trans({'provider': oidcProviderName()}) }}</p>
+                            <p>{{ 'message.oidc.unlink_warning'|trans }}</p>
+                            <form name="form" method="post" action="{{ path('app_profile_oidc_unlink') }}" class="center-align form-btn-holder">
+                                <button type="submit" class="btn waves-effect waves-light">{{ 'btn.oidc_unlink'|trans }}</button>
+                                <input type="hidden" name="form[_token]" value="{{ csrf_token('form') }}">
+                            </form>
+                        {% else %}
+                            <p>{{ 'message.oidc.account_not_linked'|trans({'provider': oidcProviderName()}) }}</p>
+                            <form name="form" method="post" action="{{ path('app_profile_oidc_link') }}" class="center-align form-btn-holder">
+                                <button type="submit" class="btn waves-effect waves-light">{{ 'btn.oidc_link'|trans({'provider': oidcProviderName()}) }}</button>
+                                <input type="hidden" name="form[_token]" value="{{ csrf_token('form') }}">
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
     </div>
 {% endblock %}

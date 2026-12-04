@@ -35,6 +35,18 @@ class UserRepository extends ServiceEntityRepository
         return $user;
     }
 
+    public function findOneByEmailIgnoringCase(string $email): ?User
+    {
+        return $this
+            ->createQueryBuilder('u')
+            ->where('LOWER(u.email) = LOWER(:email)')
+            ->setParameter('email', $email)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult()
+        ;
+    }
+
     public function getCounters(User $user): array
     {
         $filters = $this->getEntityManager()->getFilters();

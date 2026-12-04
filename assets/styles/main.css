@@ -1729,6 +1729,16 @@ html.loading:before {
     padding: 15px 0;
 }
 
+.box .oidc-login {
+    clear: both;
+    padding: 30px 0 15px;
+}
+
+.box .oidc-login .btn {
+    justify-content: center;
+    width: 100%;
+}
+
 .box .body {
     padding: 30px 50px 50px;
     max-width: 500px;
