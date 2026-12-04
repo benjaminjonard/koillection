@@ -37,23 +37,34 @@ echo "**** 3/9 - Setting env variables ****"
 rm -rf /app/public/.env.local
 touch /app/public/.env.local
 
-echo "APP_ENV=${APP_ENV:-prod}" >> "/app/public/.env.local"
-echo "APP_DEBUG=${APP_DEBUG:-0}" >> "/app/public/.env.local"
-echo "APP_SECRET=${APP_SECRET:-}" >> "/app/public/.env.local"
+dotenv_value() {
+	printf '"%s"' "$(printf '%s' "$1" | sed 's/[\\"$]/\\&/g')"
+}
 
-echo "JWT_SECRET_KEY=${JWT_SECRET_KEY:-%kernel.project_dir%/config/jwt/private.pem}" >> "/app/public/.env.local"
-echo "JWT_PUBLIC_KEY=${JWT_PUBLIC_KEY:-%kernel.project_dir%/config/jwt/public.pem}" >> "/app/public/.env.local"
-echo "JWT_PASSPHRASE=${JWT_PASSPHRASE:-}" >> "/app/public/.env.local"
+echo "APP_ENV=$(dotenv_value "${APP_ENV:-prod}")" >> "/app/public/.env.local"
+echo "APP_DEBUG=$(dotenv_value "${APP_DEBUG:-0}")" >> "/app/public/.env.local"
+echo "APP_SECRET=$(dotenv_value "${APP_SECRET:-}")" >> "/app/public/.env.local"
 
-echo "DB_DRIVER=${DB_DRIVER:-}" >> "/app/public/.env.local"
-echo "DB_NAME=${DB_NAME:-}" >> "/app/public/.env.local"
-echo "DB_HOST=${DB_HOST:-}" >> "/app/public/.env.local"
-echo "DB_PORT=${DB_PORT:-}" >> "/app/public/.env.local"
-echo "DB_USER=${DB_USER:-}" >> "/app/public/.env.local"
-echo "DB_PASSWORD=${DB_PASSWORD:-}" >> "/app/public/.env.local"
-echo "DB_VERSION=${DB_VERSION:-}" >> "/app/public/.env.local"
+echo "JWT_SECRET_KEY=$(dotenv_value "${JWT_SECRET_KEY:-%kernel.project_dir%/config/jwt/private.pem}")" >> "/app/public/.env.local"
+echo "JWT_PUBLIC_KEY=$(dotenv_value "${JWT_PUBLIC_KEY:-%kernel.project_dir%/config/jwt/public.pem}")" >> "/app/public/.env.local"
+echo "JWT_PASSPHRASE=$(dotenv_value "${JWT_PASSPHRASE:-}")" >> "/app/public/.env.local"
 
-echo "CORS_ALLOW_ORIGIN=${CORS_ALLOW_ORIGIN:-'^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'}" >> "/app/public/.env.local"
+echo "DB_DRIVER=$(dotenv_value "${DB_DRIVER:-}")" >> "/app/public/.env.local"
+echo "DB_NAME=$(dotenv_value "${DB_NAME:-}")" >> "/app/public/.env.local"
+echo "DB_HOST=$(dotenv_value "${DB_HOST:-}")" >> "/app/public/.env.local"
+echo "DB_PORT=$(dotenv_value "${DB_PORT:-}")" >> "/app/public/.env.local"
+echo "DB_USER=$(dotenv_value "${DB_USER:-}")" >> "/app/public/.env.local"
+echo "DB_PASSWORD=$(dotenv_value "${DB_PASSWORD:-}")" >> "/app/public/.env.local"
+echo "DB_VERSION=$(dotenv_value "${DB_VERSION:-}")" >> "/app/public/.env.local"
+
+echo "CORS_ALLOW_ORIGIN=$(dotenv_value "${CORS_ALLOW_ORIGIN:-^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?\$}")" >> "/app/public/.env.local"
+
+echo "OIDC_PROVIDER_URI=$(dotenv_value "${OIDC_PROVIDER_URI:-}")" >> "/app/public/.env.local"
+echo "OIDC_CLIENT_ID=$(dotenv_value "${OIDC_CLIENT_ID:-}")" >> "/app/public/.env.local"
+echo "OIDC_CLIENT_SECRET=$(dotenv_value "${OIDC_CLIENT_SECRET:-}")" >> "/app/public/.env.local"
+echo "OIDC_PROVIDER_NAME=$(dotenv_value "${OIDC_PROVIDER_NAME:-OpenID Connect}")" >> "/app/public/.env.local"
+echo "OIDC_AUTO_REGISTER=$(dotenv_value "${OIDC_AUTO_REGISTER:-0}")" >> "/app/public/.env.local"
+echo "PASSWORD_LOGIN_ENABLED=$(dotenv_value "${PASSWORD_LOGIN_ENABLED:-1}")" >> "/app/public/.env.local"
 
 if [ "$(id -u)" -eq 0 ]; then
 	echo "**** 4/9 - Create user and use PUID/PGID ****"

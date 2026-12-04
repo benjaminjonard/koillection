@@ -4309,5 +4309,119 @@
         <target>This page is private, you can't share it. Change its visibility (or the visibility of its parent) to share it.</target>
       </segment>
     </unit>
+    <unit id="qUaP9gv" name="btn.sign_in_with">
+      <segment state="translated">
+        <source>Sign in with {provider}</source>
+        <target>Sign in with {provider}</target>
+      </segment>
+    </unit>
+    <unit id="wmJyFQ1" name="btn.oidc_link">
+      <segment state="translated">
+        <source>Link with {provider}</source>
+        <target>Link with {provider}</target>
+      </segment>
+    </unit>
+    <unit id="8QolKN6" name="btn.oidc_unlink">
+      <segment state="translated">
+        <source>Unlink</source>
+        <target>Unlink</target>
+      </segment>
+    </unit>
+    <unit id="0BMbgMx" name="message.oidc.account_linked">
+      <segment state="translated">
+        <source>Your account is linked to {provider}.</source>
+        <target>Your account is linked to {provider}.</target>
+      </segment>
+    </unit>
+    <unit id="yxQiQ2L" name="message.oidc.account_not_linked">
+      <segment state="translated">
+        <source>Your account is not linked to {provider}.</source>
+        <target>Your account is not linked to {provider}.</target>
+      </segment>
+    </unit>
+    <unit id="9SJPe4U" name="message.oidc.linked">
+      <segment state="translated">
+        <source>Your account is now linked.</source>
+        <target>Your account is now linked.</target>
+      </segment>
+    </unit>
+    <unit id="VCGj6E6" name="message.oidc.unlinked">
+      <segment state="translated">
+        <source>Your account is no longer linked.</source>
+        <target>Your account is no longer linked.</target>
+      </segment>
+    </unit>
+    <unit id="BQlIvJc" name="error.password_login_disabled">
+      <segment state="translated">
+        <source>Password login is disabled.</source>
+        <target>Password login is disabled.</target>
+      </segment>
+    </unit>
+    <unit id="ihIlN4K" name="error.oidc.no_user">
+      <segment state="translated">
+        <source>Create the first account before using single sign-on.</source>
+        <target>Create the first account before using single sign-on.</target>
+      </segment>
+    </unit>
+    <unit id="ED41fxu" name="error.oidc.account_not_found">
+      <segment state="translated">
+        <source>No account is linked to this identity.</source>
+        <target>No account is linked to this identity.</target>
+      </segment>
+    </unit>
+    <unit id="O3hckkk" name="error.oidc.email_missing">
+      <segment state="translated">
+        <source>The identity provider did not send an email address.</source>
+        <target>The identity provider did not send an email address.</target>
+      </segment>
+    </unit>
+    <unit id="pNt0RY7" name="error.oidc.email_already_used">
+      <segment state="translated">
+        <source>An account already uses this email address. Sign in with your password, then link your identity from your profile.</source>
+        <target>An account already uses this email address. Sign in with your password, then link your identity from your profile.</target>
+      </segment>
+    </unit>
+    <unit id="PjRTOPA" name="error.oidc.username_invalid">
+      <segment state="translated">
+        <source>The username sent by the identity provider is missing or invalid (between 2 and 32 characters, only letters, numbers and underscores are allowed).</source>
+        <target>The username sent by the identity provider is missing or invalid (between 2 and 32 characters, only letters, numbers and underscores are allowed).</target>
+      </segment>
+    </unit>
+    <unit id="yeYWvPT" name="error.oidc.username_already_used">
+      <segment state="translated">
+        <source>An account already uses the username sent by the identity provider.</source>
+        <target>An account already uses the username sent by the identity provider.</target>
+      </segment>
+    </unit>
+    <unit id="9mcylIt" name="error.oidc.already_linked">
+      <segment state="translated">
+        <source>This identity is already linked to another account.</source>
+        <target>This identity is already linked to another account.</target>
+      </segment>
+    </unit>
+    <unit id="hVHgHuf" name="message.oidc.unlink_warning">
+      <segment state="translated">
+        <source>Before you unlink your account, set a password in the form above. Without a password you cannot sign in again.</source>
+        <target>Before you unlink your account, set a password in the form above. Without a password you cannot sign in again.</target>
+      </segment>
+    </unit>
+    <unit id="HWjdi3B" name="error.oidc.email_not_verified">
+      <segment state="translated">
+        <source>The identity provider did not verify your email address.</source>
+        <target>The identity provider did not verify your email address.</target>
+      </segment>
+    </unit>
+    <unit id="6wLXIET" name="error.oidc.email_invalid">
+      <segment state="translated">
+        <source>The email address sent by the identity provider is invalid.</source>
+        <target>The email address sent by the identity provider is invalid.</target>
+      </segment>
+    </unit>
+    <unit id="E5nGm45" name="error.oidc.registration_failed">
+      <segment state="translated">
+        <source>Your account could not be created. Try again.</source>
+        <target>Your account could not be created. Try again.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

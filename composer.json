@@ -73,7 +73,8 @@
         "twig/intl-extra": "3.31.0",
         "twig/markdown-extra": "3.31.1",
         "twig/string-extra": "3.24.0",
-        "twig/twig": "3.31.1"
+        "twig/twig": "3.31.1",
+        "web-token/jwt-library": "4.3.1"
     },
     "require-dev": {
         "brianium/paratest": "7.30.0",

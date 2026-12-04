@@ -10,6 +10,8 @@ security:
       entity:
         class: App\Entity\User
         property: username
+    oidc_provider:
+      id: App\Security\OidcUserProvider
 
   firewalls:
     dev:
@@ -28,18 +30,32 @@ security:
       jwt: ~
     main:
       pattern: ^/
+      provider: app_provider
       remember_me:
         secret: '%env(string:APP_SECRET)%'
         lifetime: 2628000 # 1 month
         secure: auto
       logout:
         path: app_security_logout
+      entry_point: App\Security\UsernameOrEmailPasswordAuthenticator
       custom_authenticators:
         - App\Security\UsernameOrEmailPasswordAuthenticator
+      oidc_login:
+        provider: oidc_provider
+        provider_uri: '%env(OIDC_PROVIDER_URI)%'
+        client_id: '%env(OIDC_CLIENT_ID)%'
+        client_authentication:
+          client_secret_basic: '%env(OIDC_CLIENT_SECRET)%'
+        scope: [openid, profile, email]
+        failure_path: app_security_login
+        enable_end_session: true
+        post_logout_redirect_path: app_security_login
+        backchannel_logout: true
 
   access_control:
     - { path: ^/user, role: PUBLIC_ACCESS }
     - { path: ^/login, role: PUBLIC_ACCESS }
+    - { path: ^/oidc, role: PUBLIC_ACCESS }
     - { path: ^/first-connection, role: PUBLIC_ACCESS }
     - { path: ^/translations, role: PUBLIC_ACCESS }
     - { path: ^/manifest.json$, role: PUBLIC_ACCESS }
