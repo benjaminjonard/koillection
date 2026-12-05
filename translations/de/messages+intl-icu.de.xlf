@@ -3943,10 +3943,34 @@
         <target>Importieren</target>
       </segment>
     </unit>
+    <unit id="WhL0AEX" name="message.import_has_errors">
+      <segment state="translated">
+        <source>Some values are invalid. Fix the CSV file or the mapping, then try again.</source>
+        <target>Einige Werte sind ungültig. Überprüfen Sie die CSV-Datei oder das Mapping und versuchen Sie es erneut.</target>
+      </segment>
+    </unit>
+    <unit id="Y98nSFl" name="label.line">
+      <segment state="translated">
+        <source>Line</source>
+        <target>Line</target>
+      </segment>
+    </unit>
     <unit id="X15rkl3" name="label.error">
       <segment state="translated">
         <source>Error</source>
         <target>Fehler</target>
+      </segment>
+    </unit>
+    <unit id="hyG10TG" name="error.import.empty_name">
+      <segment state="translated">
+        <source>The name is empty</source>
+        <target>Der Name ist leer</target>
+      </segment>
+    </unit>
+    <unit id="tGtVVcL" name="error.import.no_rows_selected">
+      <segment state="translated">
+        <source>Select at least one item to import</source>
+        <target>Wähle mindestens ein Element zum Importieren aus</target>
       </segment>
     </unit>
     <unit id="pVz4hQe" name="message.entity_is_private">
