@@ -30,9 +30,5 @@
     "intl-messageformat": "12.2.1",
     "ts-select2": "^0.2.5"
   },
-  "packageManager": "yarn@4.19.0",
-  "resolutions": {
-    "node-gyp@npm:latest": "patch:node-gyp@npm%3A13.1.0#~/.yarn/patches/node-gyp-npm-13.1.0-f9d5b0b5a3.patch",
-    "node-gyp/tar": "^8.0.2"
-  }
+  "packageManager": "yarn@4.19.0"
 }
