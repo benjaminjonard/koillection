@@ -3199,6 +3199,12 @@
         <target>Änderungen verwerfen</target>
       </segment>
     </unit>
+    <unit id="2S05T7l" name="tooltip.remove_image">
+      <segment state="translated">
+        <source>Remove image</source>
+        <target>Bild entfernen</target>
+      </segment>
+    </unit>
     <unit id="oAD2Kex" name="tooltip.remove_thumbnail">
       <segment state="translated">
         <source>Remove thumbnail</source>
@@ -3583,10 +3589,28 @@
         <target>Menge</target>
       </segment>
     </unit>
+    <unit id="Rt5gKd8" name="tooltip.disabled_by_admin">
+      <segment state="translated">
+        <source>Disabled by the administrator</source>
+        <target>Vom Administrator deaktiviert</target>
+      </segment>
+    </unit>
     <unit id="npBJeAW" name="label.enable_metrics">
       <segment state="translated">
         <source>Enable metrics</source>
         <target>Metriken aktivieren</target>
+      </segment>
+    </unit>
+    <unit id="ambKnvk" name="label.delete_app_logo">
+      <segment state="translated">
+        <source>Delete the logo</source>
+        <target>Logo löschen</target>
+      </segment>
+    </unit>
+    <unit id="VLuzAw7" name="label.app_name">
+      <segment state="translated">
+        <source>Application name</source>
+        <target>Name der Anwendung</target>
       </segment>
     </unit>
     <unit id="zNpYLvW" name="label.display_mode">
@@ -3943,10 +3967,88 @@
         <target>Importieren</target>
       </segment>
     </unit>
+    <unit id="SO3kvjC" name="label.progress">
+      <segment state="translated">
+        <source>Progress</source>
+        <target>Fortschritt</target>
+      </segment>
+    </unit>
+    <unit id="7jtT9dx" name="global.import_statuses.done">
+      <segment state="translated">
+        <source>Done</source>
+        <target>Erledigt</target>
+      </segment>
+    </unit>
+    <unit id="Vg4dzd9" name="global.import_statuses.failed">
+      <segment state="translated">
+        <source>Failed</source>
+        <target>Fehlgeschlagen</target>
+      </segment>
+    </unit>
+    <unit id="Ye0R5js" name="message.max_upload_size">
+      <segment state="translated">
+        <source>Maximum file size: {size}</source>
+        <target>Maximale Dateigröße: {size}</target>
+      </segment>
+    </unit>
+    <unit id="6UjkGmK" name="label.upload_image_archive">
+      <segment state="translated">
+        <source>Upload image archive (ZIP)</source>
+        <target>Bildarchiv hochladen (ZIP)</target>
+      </segment>
+    </unit>
+    <unit id="CMx8YJG" name="btn.preview">
+      <segment state="translated">
+        <source>Preview</source>
+        <target>Vorschau</target>
+      </segment>
+    </unit>
+    <unit id="SEL8F3E" name="breadcrumb.import_preview">
+      <segment state="translated">
+        <source>Preview</source>
+        <target>Vorschau</target>
+      </segment>
+    </unit>
+    <unit id="YBB235N" name="title.import_preview">
+      <segment state="translated">
+        <source>Preview</source>
+        <target>Vorschau</target>
+      </segment>
+    </unit>
+    <unit id="WhL0AEX" name="message.import_has_errors">
+      <segment state="translated">
+        <source>Some values are invalid. Fix the CSV file or the mapping, then try again.</source>
+        <target>Einige Werte sind ungültig. Überprüfen Sie die CSV-Datei oder das Mapping und versuchen Sie es erneut.</target>
+      </segment>
+    </unit>
+    <unit id="Y98nSFl" name="label.line">
+      <segment state="translated">
+        <source>Line</source>
+        <target>Line</target>
+      </segment>
+    </unit>
     <unit id="X15rkl3" name="label.error">
       <segment state="translated">
         <source>Error</source>
         <target>Fehler</target>
+      </segment>
+    </unit>
+    <unit id="hyG10TG" name="error.import.empty_name">
+      <segment state="translated">
+        <source>The name is empty</source>
+        <target>Der Name ist leer</target>
+      </segment>
+    </unit>
+    <unit id="WXPQ93K" name="label.already_in_collection">
+      <segment state="translated">
+        <source>already in the collection</source>
+        <target>bereits in der Sammlung</target>
+      </segment>
+    </unit>
+    <unit id="tGtVVcL" name="error.import.no_rows_selected">
+      <segment state="translated">
+        <source>Select at least one item to import</source>
+        <target>Wähle mindestens ein Element zum Importieren aus</target>
       </segment>
     </unit>
     <unit id="pVz4hQe" name="message.entity_is_private">
