@@ -12,12 +12,12 @@
     "@hotwired/stimulus": "3.2.2",
     "@materializecss/materialize": "2.4.0",
     "@stimulus-components/lightbox": "4.0.0",
-    "@symfony/reprise": "1.5.0",
+    "@symfony/reprise": "1.5.1",
     "croppie": "2.6.5",
     "echarts": "6.1.0",
     "sortablejs": "1.15.7",
     "stimulus-use": "0.53.1",
-    "vite": "8.4.0"
+    "vite": "8.4.4"
   },
   "scripts": {
     "dev": "vite build --mode development",
