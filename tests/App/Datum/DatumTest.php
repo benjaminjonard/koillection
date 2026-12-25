@@ -148,4 +148,25 @@ class DatumTest extends AppTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSame('Status : Fake', $crawler->filter('.datum-row')->eq(0)->text());
     }
+
+    public function test_choice_list_value_is_stored_as_a_list_after_deselecting_a_choice(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $this->client->loginUser($user);
+        $collection = CollectionFactory::createOne(['owner' => $user]);
+        $item = ItemFactory::createOne(['collection' => $collection, 'owner' => $user]);
+        $choiceList = ChoiceListFactory::createOne(['choices' => ['A', 'B', 'C', 'D'], 'owner' => $user]);
+        DatumFactory::createOne(['owner' => $user, 'item' => $item, 'position' => 1, 'type' => DatumTypeEnum::TYPE_CHOICE_LIST, 'label' => 'Status', 'value' => json_encode(['A', 'B', 'C', 'D']), 'choiceList' => $choiceList]);
+
+        // Act
+        $this->client->request(Request::METHOD_GET, '/items/' . $item->getId() . '/edit');
+        $this->client->submitForm('Submit', [
+            'item[data][0][value]' => ['A', 'C', 'D']
+        ]);
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        $this->assertSame('["A","C","D"]', DatumFactory::find(['label' => 'Status'])->getValue());
+    }
 }
