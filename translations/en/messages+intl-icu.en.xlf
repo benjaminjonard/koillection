@@ -4279,6 +4279,12 @@
         <target>Expected an amount followed by a currency code (4.5 EUR)</target>
       </segment>
     </unit>
+    <unit id="SHj8TjU" name="error.import.invalid_link">
+      <segment state="translated">
+        <source>Expected a valid URL (https://...)</source>
+        <target>Expected a valid URL (https://...)</target>
+      </segment>
+    </unit>
     <unit id="WXPQ93K" name="label.already_in_collection">
       <segment state="translated">
         <source>already in the collection</source>

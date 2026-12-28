@@ -72,6 +72,11 @@ class WishlistController extends AbstractController
                 'id' => $request->query->get('parent'),
                 'owner' => $this->getUser(),
             ]);
+
+            if ($parent === null) {
+                throw $this->createNotFoundException();
+            }
+
             $wishlist
                 ->setParent($parent)
                 ->setVisibility($parent->getVisibility())

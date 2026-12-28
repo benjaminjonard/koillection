@@ -224,4 +224,18 @@ class AlbumTest extends AppTestCase
         AlbumFactory::assert()->count(1);
         PhotoFactory::assert()->count(3);
     }
+
+    public function test_cant_create_album_with_another_user_parent(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $this->client->loginUser($user);
+        $parent = AlbumFactory::createOne(['owner' => UserFactory::createOne()]);
+
+        // Act
+        $this->client->request(Request::METHOD_GET, '/albums/add?parent=' . $parent->getId());
+
+        // Assert
+        $this->assertResponseStatusCodeSame(404);
+    }
 }

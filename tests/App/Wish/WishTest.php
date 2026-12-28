@@ -200,4 +200,43 @@ class WishTest extends AppTestCase
         ]);
         WishFactory::assert()->count(0);
     }
+
+    public function test_cant_create_wish_with_unsafe_url(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $this->client->loginUser($user);
+        $wishlist = WishlistFactory::createOne(['owner' => $user]);
+
+        // Act
+        $this->client->request(Request::METHOD_GET, '/wishes/add?wishlist=' . $wishlist->getId());
+        $this->client->submitForm('Submit', [
+            'wish[name]' => 'Frieren #1',
+            'wish[visibility]' => VisibilityEnum::VISIBILITY_PUBLIC,
+            'wish[wishlist]' => $wishlist->getId(),
+            'wish[url]' => 'javascript:alert(document.domain)',
+        ]);
+
+        // Assert
+        WishFactory::assert()->count(0);
+    }
+
+    public function test_unsafe_wish_url_is_not_rendered_as_link(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $this->client->loginUser($user);
+        $wishlist = WishlistFactory::createOne(['owner' => $user]);
+        WishFactory::createOne(['name' => 'Frieren #1', 'url' => 'javascript:alert(document.domain)', 'wishlist' => $wishlist, 'owner' => $user]);
+        WishFactory::createOne(['name' => 'Frieren #2', 'url' => 'https://fr.wikipedia.org/wiki/Frieren', 'wishlist' => $wishlist, 'owner' => $user]);
+
+        // Act
+        $crawler = $this->client->request(Request::METHOD_GET, '/wishlists/' . $wishlist->getId());
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('Frieren #1', $crawler->text());
+        $this->assertCount(0, $crawler->filter('a[href^="javascript:"]'));
+        $this->assertCount(1, $crawler->filter('a[href="https://fr.wikipedia.org/wiki/Frieren"]'));
+    }
 }

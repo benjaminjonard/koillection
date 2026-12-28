@@ -14,7 +14,7 @@
         "ext-iconv": "*",
         "ext-intl": "*",
         "ext-json": "*",
-        "api-platform/core": "5.1.0",
+        "api-platform/core": "5.1.1",
         "chrome-php/chrome": "1.17.1",
         "composer/semver": "3.6.2",
         "doctrine/dbal": "4.6.0",
@@ -22,7 +22,7 @@
         "doctrine/doctrine-migrations-bundle": "4.0.1",
         "doctrine/orm": "3.8.0",
         "doctrine/persistence": "4.2.1",
-        "league/commonmark": "2.10.12",
+        "league/commonmark": "2.11.5",
         "lexik/jwt-authentication-bundle": "3.2.0",
         "maennchen/zipstream-php": "3.2.2",
         "mtdowling/jmespath.php": "2.11.0",
@@ -73,7 +73,7 @@
         "twig/intl-extra": "3.31.0",
         "twig/markdown-extra": "3.31.1",
         "twig/string-extra": "3.24.0",
-        "twig/twig": "3.31.1"
+        "twig/twig": "3.32.1"
     },
     "require-dev": {
         "brianium/paratest": "7.31.0",

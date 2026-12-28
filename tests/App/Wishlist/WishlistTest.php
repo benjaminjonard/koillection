@@ -187,4 +187,18 @@ class WishlistTest extends AppTestCase
         WishlistFactory::assert()->count(1);
         WishFactory::assert()->count(3);
     }
+
+    public function test_cant_create_wishlist_with_another_user_parent(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $this->client->loginUser($user);
+        $parent = WishlistFactory::createOne(['owner' => UserFactory::createOne()]);
+
+        // Act
+        $this->client->request(Request::METHOD_GET, '/wishlists/add?parent=' . $parent->getId());
+
+        // Assert
+        $this->assertResponseStatusCodeSame(404);
+    }
 }

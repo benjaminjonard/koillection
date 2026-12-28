@@ -7,6 +7,7 @@ namespace App\Tests\App\Scraper;
 use App\Service\Scraper\ScrapingBrowser;
 use App\Service\Scraper\ScrapingUrlGuard;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpClient\CurlHttpClient;
 use Symfony\Component\Process\Process;
@@ -65,6 +66,8 @@ class ScrapingBrowserTest extends KernelTestCase
                 case '/popup-link': echo "<a id=a target=_blank href=\"\$target/popup-link\">link</a><script>a.click()</script>"; exit;
                 case '/popup-form': echo "<form id=f target=_blank method=post action=\"\$target/popup-form\"></form><script>f.submit()</script>"; exit;
                 case '/image': echo "<title>image</title><img src=\"\$target/image\">"; exit;
+                case '/script': echo "<title>script</title><script src=\"\$target/script\"></script>"; exit;
+                case '/fetch': echo "<title>fetch</title><script>fetch('\$target/fetch', {mode: 'no-cors'})</script>"; exit;
                 case '/iframe': echo "<title>iframe</title><iframe src=\"\$target/iframe\"></iframe>"; exit;
                 case '/public-redirect': header('Location: /landing', true, 302); exit;
                 case '/landing': echo '<title>landing</title>'; exit;
@@ -174,6 +177,27 @@ class ScrapingBrowserTest extends KernelTestCase
         }
 
         // Assert
+        $this->assertSame([], $this->getInternalHits());
+    }
+
+    #[TestWith(['/image'])]
+    #[TestWith(['/script'])]
+    #[TestWith(['/fetch'])]
+    public function test_subresource_from_private_network_is_blocked_without_browser_protection(string $path): void
+    {
+        // Arrange
+        $browser = new ScrapingBrowser(
+            new ScrapingUrlGuard(),
+            new CurlHttpClient(),
+            ['--disable-features=LocalNetworkAccessChecks'],
+            self::PRIVATE_SUBNETS_EXCEPT_LOOPBACK
+        );
+
+        // Act
+        $html = $browser->fetch(self::$publicOrigin . $path);
+
+        // Assert
+        $this->assertStringContainsString('<title>' . ltrim($path, '/') . '</title>', $html);
         $this->assertSame([], $this->getInternalHits());
     }
 
