@@ -353,13 +353,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"intl-messageformat@npm:12.2.1":
-  version: 12.2.1
-  resolution: "intl-messageformat@npm:12.2.1"
+"intl-messageformat@npm:13.0.0":
+  version: 13.0.0
+  resolution: "intl-messageformat@npm:13.0.0"
   dependencies:
     "@formatjs/fast-memoize": "npm:3.1.8"
     "@formatjs/icu-messageformat-parser": "npm:3.5.23"
-  checksum: 10/81fd33f64a8d71075cd6039833318cf2b78ccf8eddb0bd03fafb4a6face98bfb0b3a5faaae9f466511de08582d72ff973490da7ba199dc0c9f638f77b8cfa29b
+  checksum: 10/52d0de7928b2c34244636d5bc2fd14f0237b2da50fc2f7d84e2e7ba917f76152687acc8db270429f1592cdaee181f4ade2f9b3964c52fe5fa6b46eaaf02d6c14
   languageName: node
   linkType: hard
 
@@ -389,7 +389,7 @@ __metadata:
     croppie: "npm:2.6.5"
     echarts: "npm:6.1.0"
     hotkeys-js: "npm:^4.1.4"
-    intl-messageformat: "npm:12.2.1"
+    intl-messageformat: "npm:13.0.0"
     sortablejs: "npm:1.15.7"
     stimulus-use: "npm:0.53.1"
     ts-select2: "npm:^0.2.5"

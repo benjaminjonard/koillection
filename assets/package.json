@@ -27,7 +27,7 @@
   "dependencies": {
     "bazinga-translator": "8.0.0",
     "hotkeys-js": "^4.1.4",
-    "intl-messageformat": "12.2.1",
+    "intl-messageformat": "13.0.0",
     "ts-select2": "^0.2.5"
   },
   "packageManager": "yarn@4.19.0"
