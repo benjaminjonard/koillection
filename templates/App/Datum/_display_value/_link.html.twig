@@ -1,2 +1,6 @@
 <span data-value="{{ datum.value }}" data-type="string"></span>
-<a href="{{ datum.value }}" target="_blank">{{ datum.value|u.truncate(50, '...') }}</a>
+{% if datum.value matches '{^https?://}i' %}
+    <a href="{{ datum.value }}" target="_blank">{{ datum.value|u.truncate(50, '...') }}</a>
+{% else %}
+    {{ datum.value|u.truncate(50, '...') }}
+{% endif %}

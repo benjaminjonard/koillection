@@ -65,4 +65,16 @@ class FirstConnectionTest extends AppTestCase
         // Assert
         $this->assertRouteSame('app_security_login');
     }
+
+    public function test_logged_in_user_cant_register_another_user(): void
+    {
+        // Arrange
+        $this->client->loginUser(UserFactory::createOne());
+
+        // Act
+        $this->client->request(Request::METHOD_GET, '/register');
+
+        // Assert
+        $this->assertResponseStatusCodeSame(404);
+    }
 }

@@ -17,6 +17,8 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Intl\Countries;
 use Symfony\Component\Intl\Currencies;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Validator\Constraints\Url;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class ImportHandler
 {
@@ -26,6 +28,7 @@ class ImportHandler
         private readonly ScrapingUrlGuard $urlGuard,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly TemporaryFileManager $temporaryFileManager,
+        private readonly ValidatorInterface $validator,
     ) {
     }
 
@@ -255,6 +258,7 @@ class ImportHandler
             DatumTypeEnum::TYPE_COUNTRY => Countries::exists(strtoupper($value)),
             DatumTypeEnum::TYPE_DATE => (\DateTimeImmutable::createFromFormat('!Y-m-d', $value) ?: null)?->format('Y-m-d') === $value,
             DatumTypeEnum::TYPE_PRICE => preg_match('/^(\d+(?:\.\d+)?) ([A-Za-z]{3})$/', $value, $matches) === 1 && Currencies::exists(strtoupper($matches[2])),
+            DatumTypeEnum::TYPE_LINK => $this->validator->validate($value, new Url(requireTld: true))->count() === 0,
             default => true,
         };
 

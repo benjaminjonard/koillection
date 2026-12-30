@@ -149,6 +149,26 @@ class DatumTest extends AppTestCase
         $this->assertSame('Status : Fake', $crawler->filter('.datum-row')->eq(0)->text());
     }
 
+    public function test_unsafe_link_is_not_rendered_as_link(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $this->client->loginUser($user);
+        $collection = CollectionFactory::createOne(['owner' => $user]);
+        $item = ItemFactory::createOne(['name' => 'Frieren #1', 'collection' => $collection, 'owner' => $user]);
+        DatumFactory::createOne(['item' => $item, 'owner' => $user, 'type' => DatumTypeEnum::TYPE_LINK, 'label' => 'Unsafe', 'position' => 1, 'value' => 'javascript:alert(document.domain)']);
+        DatumFactory::createOne(['item' => $item, 'owner' => $user, 'type' => DatumTypeEnum::TYPE_LINK, 'label' => 'Safe', 'position' => 2, 'value' => 'https://fr.wikipedia.org/wiki/Frieren']);
+
+        // Act
+        $crawler = $this->client->request(Request::METHOD_GET, '/items/' . $item->getId());
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('javascript:alert(document.domain)', $crawler->text());
+        $this->assertCount(0, $crawler->filter('a[href^="javascript:"]'));
+        $this->assertCount(1, $crawler->filter('a[href="https://fr.wikipedia.org/wiki/Frieren"]'));
+    }
+
     public function test_choice_list_value_is_stored_as_a_list_after_deselecting_a_choice(): void
     {
         // Arrange
