@@ -18,6 +18,10 @@ final readonly class SeenListener
 
     public function onKernelResponse(ResponseEvent $event): void
     {
+        if (!$event->getResponse()->isSuccessful()) {
+            return;
+        }
+
         $route = $event->getRequest()->attributes->get('_route');
 
         [$type, $id] = match ($route) {

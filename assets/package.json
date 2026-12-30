@@ -12,12 +12,12 @@
     "@hotwired/stimulus": "3.2.2",
     "@materializecss/materialize": "2.4.0",
     "@stimulus-components/lightbox": "4.0.0",
-    "@symfony/reprise": "1.5.0",
+    "@symfony/reprise": "1.6.0",
     "croppie": "2.6.5",
     "echarts": "6.1.0",
     "sortablejs": "1.15.7",
     "stimulus-use": "0.53.1",
-    "vite": "8.4.0"
+    "vite": "8.4.6"
   },
   "scripts": {
     "dev": "vite build --mode development",
@@ -26,13 +26,9 @@
   },
   "dependencies": {
     "bazinga-translator": "8.0.0",
-    "hotkeys-js": "^4.1.4",
-    "intl-messageformat": "12.2.1",
+    "hotkeys-js": "^4.1.5",
+    "intl-messageformat": "13.0.0",
     "ts-select2": "^0.2.5"
   },
-  "packageManager": "yarn@4.19.0",
-  "resolutions": {
-    "node-gyp@npm:latest": "patch:node-gyp@npm%3A13.1.0#~/.yarn/patches/node-gyp-npm-13.1.0-f9d5b0b5a3.patch",
-    "node-gyp/tar": "^8.0.2"
-  }
+  "packageManager": "yarn@4.19.0"
 }

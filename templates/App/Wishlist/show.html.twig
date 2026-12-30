@@ -122,7 +122,7 @@
                                         {% endif %}
                                     </td>
                                     <td>
-                                        {% if wish.url is not null %}
+                                        {% if wish.url matches '{^https?://}i' %}
                                             <a href="{{ wish.url }}" target="_blank">{{ wish.name }}</a>
                                         {% else %}
                                             {{ wish.name }}

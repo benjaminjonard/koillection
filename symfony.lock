@@ -146,9 +146,6 @@
     "monolog/monolog": {
         "version": "2.0.2"
     },
-    "myclabs/deep-copy": {
-        "version": "1.10.2"
-    },
     "namshi/jose": {
         "version": "7.2.3"
     },

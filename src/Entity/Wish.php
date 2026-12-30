@@ -61,6 +61,7 @@ class Wish implements CacheableInterface, LoggableInterface, VisibleInterface, \
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['wish:read', 'wish:write'])]
+    #[Assert\Url(requireTld: true)]
     private ?string $url = null;
 
     #[ORM\Column(type: Types::STRING, nullable: true)]

@@ -344,4 +344,18 @@ class CollectionTest extends AppTestCase
         $this->assertSame($item->getTags()->first()->getId(), $tag->getId());
         $this->assertSame($childItem->getTags()->first()->getId(), $tag->getId());
     }
+
+    public function test_cant_create_collection_with_another_user_parent(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $this->client->loginUser($user);
+        $parent = CollectionFactory::createOne(['owner' => UserFactory::createOne()]);
+
+        // Act
+        $this->client->request(Request::METHOD_GET, '/collections/add?parent=' . $parent->getId());
+
+        // Assert
+        $this->assertResponseStatusCodeSame(404);
+    }
 }

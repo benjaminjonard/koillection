@@ -71,6 +71,11 @@ class AlbumController extends AbstractController
                 'id' => $request->query->get('parent'),
                 'owner' => $this->getUser(),
             ]);
+
+            if ($parent === null) {
+                throw $this->createNotFoundException();
+            }
+
             $album
                 ->setParent($parent)
                 ->setVisibility($parent->getVisibility())

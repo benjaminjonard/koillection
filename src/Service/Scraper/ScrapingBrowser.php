@@ -52,6 +52,12 @@ class ScrapingBrowser
             $status = null;
 
             $connection->on('method:Fetch.requestPaused', function (array $params) use ($connection, $host, $headers, $mainFrameId, &$denied, &$status): void {
+                if ($params['resourceType'] !== 'Document') {
+                    $this->continueIfPublic($connection, $params);
+
+                    return;
+                }
+
                 $sameHost = strtolower((string) parse_url($params['request']['url'], \PHP_URL_HOST)) === $host;
                 $responseStatus = $this->forward($connection, $params, $sameHost ? $headers : []);
 
@@ -61,7 +67,10 @@ class ScrapingBrowser
                 }
             });
             $connection->sendMessageSync(new Message('Fetch.enable', [
-                'patterns' => [['resourceType' => 'Document', 'requestStage' => 'Request']],
+                'patterns' => [
+                    ['urlPattern' => 'http*', 'requestStage' => 'Request'],
+                    ['resourceType' => 'Document', 'requestStage' => 'Request'],
+                ],
             ]));
             $page->getSession()->sendMessage(new Message('Page.navigate', ['url' => $url]));
 
@@ -128,6 +137,20 @@ class ScrapingBrowser
             ]));
 
             return null;
+        }
+    }
+
+    private function continueIfPublic(Connection $connection, array $params): void
+    {
+        try {
+            $this->urlGuard->resolvePublicAddress($params['request']['url']);
+
+            $connection->sendMessage(new Message('Fetch.continueRequest', ['requestId' => $params['requestId']]));
+        } catch (\Throwable) {
+            $connection->sendMessage(new Message('Fetch.failRequest', [
+                'requestId' => $params['requestId'],
+                'errorReason' => 'AccessDenied',
+            ]));
         }
     }
 

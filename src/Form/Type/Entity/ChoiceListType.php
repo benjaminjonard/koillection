@@ -28,7 +28,7 @@ class ChoiceListType extends AbstractType
                 'label' => false,
                 // Calling setChoices ensures that submitted choices order is preserved
                 'setter' => static function (&$choiceList, ?array $choices): void {
-                    $choiceList->setChoices($choices);
+                    $choiceList->setChoices(array_values($choices));
                 },
             ])
         ;

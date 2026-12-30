@@ -419,6 +419,26 @@ class ImportTest extends AppTestCase
         $this->assertCount(0, $this->findItems());
     }
 
+    public function test_unsafe_link_is_reported_and_import_is_refused(): void
+    {
+        $user = UserFactory::createOne();
+        $this->client->loginUser($user);
+        $collection = CollectionFactory::createOne(['owner' => $user]);
+
+        $importId = $this->uploadAndMap($collection, "name,Link\nFrieren #1,https://fr.wikipedia.org/wiki/Frieren\nFrieren #2,javascript:alert(document.domain)\nFrieren #3,\n", 0, null, [
+            $this->mapping(1, DatumTypeEnum::TYPE_LINK, 'Link', 1),
+        ]);
+        $crawler = $this->client->followRedirect();
+
+        $this->assertResponseIsSuccessful();
+        $this->assertCount(1, $crawler->filter('.import-errors-table tbody tr'));
+
+        $this->executeImport($collection, $importId);
+
+        $this->assertResponseRedirects('/collections/' . $collection->getId() . '/import/' . $importId . '/preview');
+        $this->assertCount(0, $this->findItems());
+    }
+
     public function test_import_cannot_be_executed_twice(): void
     {
         $user = UserFactory::createOne();
