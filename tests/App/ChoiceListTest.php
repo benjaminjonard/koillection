@@ -80,6 +80,24 @@ class ChoiceListTest extends AppTestCase
         $this->assertSame('New, In progress, Done', $crawler->filter('.list-element')->eq(0)->filter('td')->eq(1)->text());
     }
 
+    public function test_choices_are_stored_as_a_list_after_removing_a_choice(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $this->client->loginUser($user);
+        $choiceList = ChoiceListFactory::createOne(['name' => 'Progress', 'owner' => $user, 'choices' => ['New', 'In progress', 'Done']]);
+
+        // Act
+        $crawler = $this->client->request(Request::METHOD_GET, '/choice-lists/' . $choiceList->getId() . '/edit');
+        $form = $crawler->selectButton('Submit')->form();
+        $form->remove('choice_list[choices][1]');
+        $this->client->submit($form);
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(['New', 'Done'], ChoiceListFactory::find(['name' => 'Progress'])->getChoices());
+    }
+
     public function test_can_delete_choice_list(): void
     {
         // Arrange
