@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fb9198d4ec1c3f9abcc6b026d7434299",
+    "content-hash": "c3d9c655af7c8816b13529a9b32f6316",
     "packages": [
         {
             "name": "api-platform/core",
@@ -515,7 +515,8 @@
                 "issues": "https://github.com/dflydev/dflydev-dot-access-data/issues",
                 "source": "https://github.com/dflydev/dflydev-dot-access-data/tree/v3.0.3"
             },
-            "time": "2024-07-08T12:26:09+00:00"
+            "time": "2024-07-08T12:26:09+00:00",
+            "published-time": "2024-07-08T12:27:13+00:00"
         },
         {
             "name": "doctrine/collections",
@@ -1762,16 +1763,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.11.5",
+            "version": "2.12.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "e2a3df68b1ab87afda1929016432f63f9c429809"
+                "reference": "debac104e997bfb9b4fa1d259ad0017fa71df393"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/e2a3df68b1ab87afda1929016432f63f9c429809",
-                "reference": "e2a3df68b1ab87afda1929016432f63f9c429809",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/debac104e997bfb9b4fa1d259ad0017fa71df393",
+                "reference": "debac104e997bfb9b4fa1d259ad0017fa71df393",
                 "shasum": ""
             },
             "require": {
@@ -1808,7 +1809,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.12-dev"
+                    "dev-main": "2.13-dev"
                 }
             },
             "autoload": {
@@ -1861,7 +1862,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-25T14:33:09+00:00"
+            "time": "2026-12-30T00:21:53+00:00",
+            "published-time": "2026-12-30T00:29:10+00:00"
         },
         {
             "name": "league/config",
@@ -1943,7 +1945,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2022-12-11T20:36:23+00:00"
+            "time": "2022-12-11T20:36:23+00:00",
+            "published-time": "2022-12-11T20:36:45+00:00"
         },
         {
             "name": "lexik/jwt-authentication-bundle",
@@ -2435,7 +2438,8 @@
                 "issues": "https://github.com/nette/schema/issues",
                 "source": "https://github.com/nette/schema/tree/v1.4.0"
             },
-            "time": "2026-10-22T02:12:50+00:00"
+            "time": "2026-10-22T02:12:50+00:00",
+            "published-time": "2026-10-22T02:14:45+00:00"
         },
         {
             "name": "nette/utils",
@@ -2519,7 +2523,8 @@
                 "issues": "https://github.com/nette/utils/issues",
                 "source": "https://github.com/nette/utils/tree/v4.1.7"
             },
-            "time": "2026-12-26T19:58:23+00:00"
+            "time": "2026-12-26T19:58:23+00:00",
+            "published-time": "2026-12-26T20:01:47+00:00"
         },
         {
             "name": "psr/cache",
@@ -2719,7 +2724,8 @@
                 "issues": "https://github.com/php-fig/event-dispatcher/issues",
                 "source": "https://github.com/php-fig/event-dispatcher/tree/1.0.0"
             },
-            "time": "2019-01-08T18:20:26+00:00"
+            "time": "2019-01-08T18:20:26+00:00",
+            "published-time": "2019-03-25T15:31:44+00:00"
         },
         {
             "name": "psr/link",
@@ -3641,7 +3647,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00"
+            "time": "2026-09-16T14:15:10+00:00",
+            "published-time": "2026-11-04T11:25:34+00:00"
         },
         {
             "name": "symfony/doctrine-bridge",
@@ -6437,7 +6444,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T15:50:05+00:00"
+            "time": "2026-09-25T15:50:05+00:00",
+            "published-time": "2026-09-30T10:23:35+00:00"
         },
         {
             "name": "symfony/polyfill-php84",
@@ -13188,5 +13196,5 @@
         "ext-json": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

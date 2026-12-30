@@ -22,7 +22,7 @@
         "doctrine/doctrine-migrations-bundle": "4.0.1",
         "doctrine/orm": "3.8.0",
         "doctrine/persistence": "4.2.1",
-        "league/commonmark": "2.11.5",
+        "league/commonmark": "2.12.2",
         "lexik/jwt-authentication-bundle": "3.2.0",
         "maennchen/zipstream-php": "3.2.2",
         "mtdowling/jmespath.php": "2.11.0",
