@@ -18,33 +18,41 @@
                     </div>
                 {% endif %}
 
-                <div>
-                    <div class="input-field outlined">
-                        <input type="text" id="login" name="_login" value="{{ lastUsername }}" required="required"
-                               class="form-control" placeholder=" "/>
-                        <label class="required" for="login">{{ 'label.login'|trans }}</label>
+                {% if isPasswordLoginEnabled() %}
+                    <div>
+                        <div class="input-field outlined">
+                            <input type="text" id="login" name="_login" value="{{ lastUsername }}" required="required"
+                                   class="form-control" placeholder=" "/>
+                            <label class="required" for="login">{{ 'label.login'|trans }}</label>
+                        </div>
                     </div>
-                </div>
-                <div>
-                    <div class="input-field outlined" data-controller="show-password">
-                        <input data-show-password-target="input" type="password" id="password" name="_password"
-                               required="required" class="form-control password-input" placeholder=" "/>
-                        <label class="required" for="password">{{ 'label.password'|trans }}</label>
-                        <i class="fa fa-eye fa-fw show-password" data-action="click->show-password#updateState"></i>
+                    <div>
+                        <div class="input-field outlined" data-controller="show-password">
+                            <input data-show-password-target="input" type="password" id="password" name="_password"
+                                   required="required" class="form-control password-input" placeholder=" "/>
+                            <label class="required" for="password">{{ 'label.password'|trans }}</label>
+                            <i class="fa fa-eye fa-fw show-password" data-action="click->show-password#updateState"></i>
+                        </div>
                     </div>
-                </div>
 
-                <div class="input-field input-checkbox">
-                    <label>
-                        <input type="checkbox" id="remember_me" name="_remember_me" checked="checked">
-                        <span>{{ 'label.remember_me'|trans }}</span>
-                    </label>
-                </div>
+                    <div class="input-field input-checkbox">
+                        <label>
+                            <input type="checkbox" id="remember_me" name="_remember_me" checked="checked">
+                            <span>{{ 'label.remember_me'|trans }}</span>
+                        </label>
+                    </div>
 
-                <div class="submit">
-                    <button type="submit" class="btn waves-effect waves-light right">{{ 'btn.sign_in'|trans }}</button>
-                </div>
-                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                    <div class="submit">
+                        <button type="submit" class="btn waves-effect waves-light right">{{ 'btn.sign_in'|trans }}</button>
+                    </div>
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                {% endif %}
+
+                {% if isOidcEnabled() %}
+                    <div class="oidc-login">
+                        <a href="{{ path('_oidc_login_start_main') }}" class="btn waves-effect waves-light">{{ 'btn.sign_in_with'|trans({'provider': oidcProviderName()}) }}</a>
+                    </div>
+                {% endif %}
             </form>
         </div>
     </div>

@@ -12,6 +12,8 @@ services:
             - APP_DEBUG=1
             - APP_SECRET=changeMe
             - JWT_PASSPHRASE=changeMe
+            - JWT_SECRET_KEY=%kernel.project_dir%/config/jwt/private.pem
+            - JWT_PUBLIC_KEY=%kernel.project_dir%/config/jwt/public.pem
             - DB_DRIVER=pdo_pgsql
             - DB_NAME=koillection
             - DB_HOST=postgresql
@@ -20,7 +22,20 @@ services:
             - DB_PASSWORD=password
             - DB_VERSION=18
             - PHP_TZ=Europe/Paris
+            - PHP_MEMORY_LIMIT=512M
+            - UPLOAD_MAX_FILESIZE=20M
             - HTTPS_ENABLED=0
+            - PUID=1000
+            - PGID=1000
+            - CORS_ALLOW_ORIGIN=^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$$
+            - SYMFONY_TRUSTED_PROXIES=private_ranges
+            - SYMFONY_TRUSTED_HEADERS=forwarded,x-forwarded-for,x-forwarded-host,x-forwarded-proto,x-forwarded-port,x-forwarded-prefix
+            - PASSWORD_LOGIN_ENABLED=1
+            - OIDC_PROVIDER_URI=
+            - OIDC_CLIENT_ID=
+            - OIDC_CLIENT_SECRET=
+            - OIDC_PROVIDER_NAME=OpenID Connect
+            - OIDC_AUTO_REGISTER=0
         depends_on:
             - mysql
             - postgresql

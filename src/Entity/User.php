@@ -63,6 +63,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Breadcr
     #[ORM\Column(type: Types::STRING)]
     private ?string $password = null;
 
+    #[ORM\Column(type: Types::STRING, nullable: true, unique: true)]
+    private ?string $oidcSub = null;
+
     #[Assert\Regex(pattern: "/(?=^.{8,}\$)((?=.*\\d)|(?=.*\\W+))(?![.\n])(?=.*[A-Za-z]).*\$/", message: 'error.password.incorrect')]
     #[Groups(['user:read', 'user:write'])]
     private ?string $plainPassword = null;
@@ -340,6 +343,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Breadcr
     public function setPassword(string $password): self
     {
         $this->password = $password;
+
+        return $this;
+    }
+
+    public function getOidcSub(): ?string
+    {
+        return $this->oidcSub;
+    }
+
+    public function setOidcSub(?string $oidcSub): self
+    {
+        $this->oidcSub = $oidcSub;
 
         return $this;
     }

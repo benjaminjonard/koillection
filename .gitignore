@@ -10,6 +10,7 @@
 .php_cs.cache
 
 /docker/volumes/
+/docker/keycloak/koillection-realm.json
 docker-compose.yml
 
 /assets/node_modules/

@@ -14,6 +14,10 @@ kernel:
   resource: ../src/Kernel.php
   type: attribute
 
+security:
+  resource: security.route_loader
+  type: service
+
 app_security_logout:
   path: /logout
 
